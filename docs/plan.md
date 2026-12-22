@@ -2,7 +2,7 @@
 
 An Android version of the hub for my emulation games only: the library and the launcher, in my wife's look, on a phone in a telescopic controller. Planned 19 Dec 2026 in the laptop hub's repo, moved here and completed on 23 Dec 2026. Back to the [README](../README.md).
 
-**Where I am:** step 0, nothing decided yet except the repo.
+**Where I am:** step 0. Decided: the repo and the application id.
 
 ## What it is, and what it isn't
 
@@ -38,10 +38,12 @@ An Android version of the hub for my emulation games only: the library and the l
 
 ## Decisions (step 0)
 
+**Step 0 ends when I have no questions left**, not just when the table is filled in (decision 5 waits for step 4).
+
 | # | Question | Options | Status |
 | --- | --- | --- | --- |
 | 1 | Where the code lives | (A) its own repo; (B) an `android/` folder in `gaming_hub` | **Decided 23 Dec: A**, this repo (private) |
-| 2 | Application id | e.g. `ch.bitminded.gaminghub.mobile` | Open. Same domain as the laptop hub (`ch.bitminded.GamingHub`), all lowercase as usual on Android. Choose once: with another id, Android sees another app. |
+| 2 | Application id | e.g. `ch.bitminded.gaminghub.mobile` | **Decided 23 Dec: `ch.bitminded.gaminghub.mobile`.** Same domain as the laptop hub (`ch.bitminded.GamingHub`), all lowercase as usual on Android. Never changes: with another id, Android sees another app. |
 | 3 | Where the games live on the phone | e.g. `Emulation/roms/<platform>/` on internal storage | Open. Leaning: that one, the laptop's layout, so copying is one folder. |
 | 4 | How the platforms are described | (A) a `platforms.ini` in the Emulation folder, the laptop's format plus an Android launch line; (B) built into the app | Open. Leaning: A. I know the format, and adding an emulator needs no rebuild. |
 | 5 | How the app reads the folder (added 23 Dec) | (A) real paths, with the "all files" permission; (B) the system folder picker, which gives `content://` addresses | Open, **decided after step 4**, see below. |
@@ -63,7 +65,7 @@ Four milestones. Each ends with something I can see working.
 
 | # | Step | What I learn | Estimate | Actual |
 | --- | --- | --- | --- | --- |
-| [ ] 0 | The decisions above, except 5 (no code) | | 0.5 h | |
+| [ ] 0 | The decisions above, except 5 (no code). Done when I have no questions left | | 0.5 h | |
 | [ ] 1 | Set up: Android Studio, USB debugging on the nova 5T, the template app running on the phone | Gradle, the SDK, `adb`, how an Android project is laid out | 2–3 h | |
 | [ ] 2 | Kotlin basics, outside Android (small exercises) | `val` / `var`, types, null safety (`?`, `?.`, `?:`), functions and lambdas, `data class`, lists and `map` / `filter` | 4–6 h | |
 | [ ] 3 | Compose basics: one screen, a list of made-up games | composable functions, state (`remember`, `mutableStateOf`), recomposition, `LazyColumn` | 3–4 h | |
