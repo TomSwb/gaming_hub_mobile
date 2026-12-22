@@ -2,7 +2,7 @@
 
 An Android version of the hub for my emulation games only: the library and the launcher, in my wife's look, on a phone in a telescopic controller. Planned 19 Dec 2026 in the laptop hub's repo, moved here and completed on 23 Dec 2026. Back to the [README](../README.md).
 
-**Where I am:** step 0. Decided: the repo, the application id and the folders.
+**Where I am:** step 0. Decisions 1–4 are made (5 waits for step 4); open until I have no questions left.
 
 ## What it is, and what it isn't
 
@@ -45,7 +45,7 @@ An Android version of the hub for my emulation games only: the library and the l
 | 1 | Where the code lives | (A) its own repo; (B) an `android/` folder in `gaming_hub` | **Decided 23 Dec: A**, this repo (private) |
 | 2 | Application id | e.g. `ch.bitminded.gaminghub.mobile` | **Decided 23 Dec: `ch.bitminded.gaminghub.mobile`.** Same domain as the laptop hub (`ch.bitminded.GamingHub`), all lowercase as usual on Android. Never changes: with another id, Android sees another app. |
 | 3 | Where the games live on the phone | e.g. `Emulation/roms/<platform>/` on internal storage | **Decided 23 Dec: `Emulation/` on internal storage**, with `roms/<platform>/` and `covers/<platform>/` inside, the laptop's layout and folder names. Only the games I want on the phone get copied. |
-| 4 | How the platforms are described | (A) a `platforms.ini` in the Emulation folder, the laptop's format plus an Android launch line; (B) built into the app | Open. Leaning: A. I know the format, and adding an emulator needs no rebuild. |
+| 4 | How the platforms are described | (A) a `platforms.ini` in the Emulation folder, the laptop's format plus an Android launch line; (B) built into the app | **Decided 23 Dec: A.** I know the format, and adding or changing an emulator needs no rebuild. The launch line's format is written after step 4. |
 | 5 | How the app reads the folder (added 23 Dec) | (A) real paths, with the "all files" permission; (B) the system folder picker, which gives `content://` addresses | Open, **decided after step 4**, see below. |
 
 **About decision 5.** The 19 Dec plan assumed B. A is possible too, because this app never goes on the Play Store, which is where that permission is restricted:
