@@ -15,7 +15,7 @@ An Android version of the hub for my emulation games only: the library and the l
 - **No session timer or breaks.** The healthy-gaming features stay on the laptop hub.
 - **No live stats.** Android blocks apps from most of `/proc` and `/sys`. Battery level is possible, but the phone shows it already.
 - **No sound or power sections, no GameMode, no MangoHud.** They're Linux-only.
-- **No Steam games.** The phone is for emulation only.
+- **No Steam games yet.** v1 is for emulation only; Steam comes right after it, as [milestone E](#milestone-e-steam-games-after-v1-steps-1416-about-24-h) (decided 23 Dec).
 
 **Later ideas (not planned):** edit dialog, hide, grouping by universe → series (as in the laptop library), a library file that remembers edits, saves shared between the laptop and the phone.
 
@@ -57,7 +57,7 @@ An Android version of the hub for my emulation games only: the library and the l
 
 ## The steps
 
-Four milestones. Each ends with something I can see working.
+Four milestones for v1, then Steam. Each ends with something I can see working.
 
 ### Milestone A: first app (steps 0–3, 9.5–13.5 h)
 
@@ -101,7 +101,17 @@ Four milestones. Each ends with something I can see working.
 | [ ] 12 | The look: my wife's five colours as the app's theme, the app icon | Material theme, resources, adaptive icons | 2–3 h | |
 | [ ] 13 | Wrap-up: release version on the phone, check that nothing runs in the background while playing, README | build types, signing my own app | 1–2 h | |
 
-**Total: about 28–43 h.** Milestone A is mostly learning; from step 5 on it's like the laptop library again. Actual hours are written down after each step, as with the laptop hub.
+### Milestone E: Steam games, after v1 (steps 14–16, about 2–4 h)
+
+**Done when:** a Steam game installed on the phone is in the library and starts from the hub.
+
+| # | Step | What I learn | Estimate | Actual |
+| --- | --- | --- | --- | --- |
+| [ ] 14 | Look by hand (no code): install [GameNative](https://github.com/utkarshdalal/GameNative), one small Steam game, its exported `.steam` file, and a launch with `adb` | how it hands games to other launchers | 0.5–1 h | |
+| [ ] 15 | A `[Steam]` section in `platforms.ini`, and a launch line that uses the ID written **inside** the file instead of the file itself | reading a small file at launch, a number as an intent extra | 1–2 h | |
+| [ ] 16 | Covers and names: `.steam` files are named after the game only, without region or ID | a second way to find a cover | 0.5–1 h | |
+
+**Total for v1: about 28–43 h** (milestone E: 2–4 h more). Milestone A is mostly learning; from step 5 on it's like the laptop library again. Actual hours are written down after each step, as with the laptop hub.
 
 ## Notes for the steps
 
@@ -127,6 +137,10 @@ Four milestones. Each ends with something I can see working.
 - Steps 5–8 don't need real games: **empty files with correct names** (`touch`) are enough, as on 16 Dec for the laptop.
 - Steps 4 and 9 need one real game per emulator: one of my own dumps, or a free homebrew game. Which ones: in my own notes, not in this repo. No need to wait for the reader.
 
+**Steps 6 and 9: leave room for Steam**
+- The platforms file must accept any extension and any launch line, with nothing about emulators fixed in the code. Then Steam is one more section.
+- The launch line's format (written after step 4) keeps a place for "the ID written inside the file", next to "the file".
+
 **Step 9**
 - **Knowing when a game ends:** Android doesn't let an app watch another app's process. The app only sees that it's back in front, and that's enough without a timer: the library is simply there again.
 - Controls inside the games are set in each emulator, not in the hub.
@@ -137,3 +151,8 @@ Four milestones. Each ends with something I can see working.
 **Step 13**
 - **The signing key** is made once and never goes in git (`.gitignore` covers it). Lost key = the app can't be updated, only removed and installed again. It goes in the backup.
 - **Google's developer verification:** from 2027 it reaches more countries, and apps from unregistered developers get harder to install on Android phones. [Installing over `adb` stays the same](https://developer.android.com/developer-verification/guides), so my way of installing isn't affected. Check the rules again at this step.
+
+**Milestone E (Steam)**
+- GameNative runs my own Steam games on the phone. On 23 Dec 2026 it could save a `.steam` file per installed game (holding the Steam ID) and be started from another app with that ID. It changes fast: check again at step 14.
+- Best done on the future Snapdragon phone. The nova 5T may not run it: no results found for its graphics chip.
+- Each Steam game can need its own settings. Those are made in GameNative, not in the hub.

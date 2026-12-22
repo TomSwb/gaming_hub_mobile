@@ -18,7 +18,7 @@ It is also a learning project: Kotlin, Jetpack Compose and Android, all new to m
 | Launcher | Picking a game opens it in its platform's emulator |
 | Look | My wife's five colours and her controller icon |
 
-Not in v1: session timer and breaks, live stats, sound and power sections, Steam games. They stay on the laptop hub ([why](docs/plan.md#what-it-is-and-what-it-isnt)).
+Not in v1: session timer and breaks, live stats, sound and power sections, which stay on the laptop hub, and Steam games, which come right after v1 ([why](docs/plan.md#what-it-is-and-what-it-isnt)).
 
 **Rule: the app does nothing while a game runs.** No background service, no timers, no polling.
 
@@ -50,7 +50,7 @@ More: [Poco F8 Pro review with emulators](https://gbatemp.net/review/poco-f8-pro
 
 | File | What it covers |
 | --- | --- |
-| [`docs/plan.md`](docs/plan.md) | What v1 is, the open decisions, the 14 steps in four milestones, estimates and progress |
+| [`docs/plan.md`](docs/plan.md) | What v1 is, the open decisions, the 14 steps to v1 in four milestones, then Steam, estimates and progress |
 | [`docs/from-the-laptop-hub.md`](docs/from-the-laptop-hub.md) | The rules this app copies from the laptop hub: file names, platforms file, covers, colours, and what has to differ on Android |
 
 ## Credits
