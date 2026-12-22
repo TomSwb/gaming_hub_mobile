@@ -23,7 +23,7 @@ An Android version of the hub for my emulation games only: the library and the l
 
 ## Devices
 
-- **Now, for learning and testing: the Huawei nova 5T** (YAL-L21, Kirin 980, Android 10 = API 29). Good enough to build and test the app, and to play everything up to PSP.
+- **Now, for learning and testing: the Huawei nova 5T** (YAL-L21, Kirin 980, Android 10 = API 29). Good enough to build and test the app, and to play everything up to PSP; GameCube and Wii depend on the game, PS2 is a try.
 - **Later: a Snapdragon phone** for PS2, GameCube and Wii (looked at on 19 Dec: Poco F8 Pro 512 GB + GameSir X5s; nothing bought). The aim is to switch phones without changing the code.
 - So the app targets **API 29 and newer** (`minSdk = 29`), to run on both. The two phones have different storage rules (decision 5), so steps 5 and 9 get checked again on the new one.
 
@@ -118,14 +118,14 @@ Four milestones. Each ends with something I can see working.
   | N64 | RMG | M64Plus FZ, or RetroArch |
   | PSP | PPSSPP | PPSSPP |
   | GameCube, Wii | Dolphin, PrimeHack | Dolphin |
-  | PS2 | PCSX2 | decided when the Snapdragon phone arrives; the nova 5T is too weak |
+  | PS2 | PCSX2 | decided when the Snapdragon phone arrives; the nova 5T is at the limit |
 
 - Known traps, from the notes of the ES-DE frontend, to check on my own phone: handing over the file through a temporary address was reported broken in Dolphin on Android 13 and later, and unreliable in M64Plus FZ. Its published launch rules, and Daijisho's, are good references for the exact commands.
 
 **Steps 5–9: what to test with**
-- On 23 Dec 2026 my dumps are GameCube, Wii and PS2 only: exactly what the nova 5T is weak at. The cartridges wait for the reader (about early January), the PSP games for a PSP.
+- On 23 Dec 2026 my dumps are GameCube, Wii and PS2 only, the consoles that are hit and miss on the nova 5T. The cartridges wait for the reader (about early January), the PSP games for a PSP.
 - Steps 5–8 don't need real games: **empty files with correct names** (`touch`) are enough, as on 16 Dec for the laptop.
-- Steps 4 and 9 need one real game per emulator: one of my own dumps, or a free homebrew game. For Dolphin, a GameCube dump that starts is enough, even if it runs slowly.
+- Steps 4 and 9 need one real game per emulator: one of my own dumps, or a free homebrew game. Which ones: in my own notes, not in this repo. No need to wait for the reader.
 
 **Step 9**
 - **Knowing when a game ends:** Android doesn't let an app watch another app's process. The app only sees that it's back in front, and that's enough without a timer: the library is simply there again.
