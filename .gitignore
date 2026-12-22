@@ -1,0 +1,26 @@
+# Gradle and build output
+.gradle/
+.kotlin/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# This machine only (path to the Android SDK)
+local.properties
+
+# Android Studio
+.idea/
+*.iml
+
+# Built apps
+*.apk
+*.aab
+*.ap_
+
+# Signing key: never in git, not even in a private repo
+*.jks
+*.keystore
+keystore.properties
+
+.DS_Store

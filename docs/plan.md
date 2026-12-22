@@ -1,0 +1,137 @@
+# The plan
+
+An Android version of the hub for my emulation games only: the library and the launcher, in my wife's look, on a phone in a telescopic controller. Planned 19 Dec 2026 in the laptop hub's repo, moved here and completed on 23 Dec 2026. Back to the [README](../README.md).
+
+**Where I am:** step 0, nothing decided yet except the repo.
+
+## What it is, and what it isn't
+
+**In v1:**
+- The library: my dumps (GB, GBA, NES, SNES, N64, PSP, PS2, GameCube, Wii) from folders on the phone, in a list or a grid with covers, with search and a platform filter.
+- The launcher: picking a game opens it in the right emulator.
+- The look: my wife's palette, her controller as the app icon.
+
+**Not in v1 (decided 19 Dec):**
+- **No session timer or breaks.** The healthy-gaming features stay on the laptop hub.
+- **No live stats.** Android blocks apps from most of `/proc` and `/sys`. Battery level is possible, but the phone shows it already.
+- **No sound or power sections, no GameMode, no MangoHud.** They're Linux-only.
+- **No Steam games.** The phone is for emulation only.
+
+**Later ideas (not planned):** edit dialog, hide, grouping by universe → series (as in the laptop library), a library file that remembers edits, saves shared between the laptop and the phone.
+
+**Rule (the phone's version of "must not cost fps"):** the app does nothing while a game runs. No background service, no timers, nothing polling. Once the emulator is in front, the hub is asleep.
+
+## Devices
+
+- **Now, for learning and testing: the Huawei nova 5T** (YAL-L21, Kirin 980, Android 10 = API 29). Good enough to build and test the app, and to play everything up to PSP.
+- **Later: a Snapdragon phone** for PS2, GameCube and Wii (looked at on 19 Dec: Poco F8 Pro 512 GB + GameSir X5s; nothing bought). The aim is to switch phones without changing the code.
+- So the app targets **API 29 and newer** (`minSdk = 29`), to run on both. The two phones have different storage rules (decision 5), so steps 5 and 9 get checked again on the new one.
+
+## Tools
+
+- **Kotlin** (the language) and **Jetpack Compose** (the UI toolkit: the UI is written as functions, no XML layouts).
+- **Android Studio** on Fedora. It brings Gradle (the build system), the Android SDK and `adb`. How to install it (Google's download or Flathub's Flatpak) is the first thing to settle in step 1.
+- **Library versions:** the ones the Android Studio template gives. Not upgraded unless something needs it.
+- **Testing on the real phone over USB** (`adb`), not Android Studio's phone emulator: that one is heavy on the ThinkPad, and the real phone has the real controller and the real emulators.
+- **No Play Store.** I install my own app on my own phone.
+- **I write all the code**, as with the laptop hub. Claude explains, points to the docs and reviews like a 42 correction, and writes these docs.
+
+## Decisions (step 0)
+
+| # | Question | Options | Status |
+| --- | --- | --- | --- |
+| 1 | Where the code lives | (A) its own repo; (B) an `android/` folder in `gaming_hub` | **Decided 23 Dec: A**, this repo (private) |
+| 2 | Application id | e.g. `ch.bitminded.gaminghub.mobile` | Open. Same domain as the laptop hub (`ch.bitminded.GamingHub`), all lowercase as usual on Android. Choose once: with another id, Android sees another app. |
+| 3 | Where the games live on the phone | e.g. `Emulation/roms/<platform>/` on internal storage | Open. Leaning: that one, the laptop's layout, so copying is one folder. |
+| 4 | How the platforms are described | (A) a `platforms.ini` in the Emulation folder, the laptop's format plus an Android launch line; (B) built into the app | Open. Leaning: A. I know the format, and adding an emulator needs no rebuild. |
+| 5 | How the app reads the folder (added 23 Dec) | (A) real paths, with the "all files" permission; (B) the system folder picker, which gives `content://` addresses | Open, **decided after step 4**, see below. |
+
+**About decision 5.** The 19 Dec plan assumed B. A is possible too, because this app never goes on the Play Store, which is where that permission is restricted:
+- **Android 11 and newer:** the [all files access](https://developer.android.com/training/data-storage/manage-all-files) permission, switched on once in the phone's settings.
+- **Android 10 (the nova 5T):** that permission doesn't exist yet. Instead, [`requestLegacyExternalStorage`](https://developer.android.com/about/versions/11/privacy/storage) in the manifest, plus the normal storage permission.
+- **For A:** ordinary file reading, like on the laptop. **Against:** two cases to handle, and the app can see all shared files.
+- **For B:** the app sees one folder only, and it works the same on both phones. **Against:** a new way of reading files to learn, slower on big folders.
+- What decides it is what the emulators accept (step 4): a path, a `content://` address, or one or the other depending on the emulator.
+
+## The steps
+
+Four milestones. Each ends with something I can see working.
+
+### Milestone A: first app (steps 0–3, 9.5–13.5 h)
+
+**Done when:** a list of made-up games, written by me, scrolls on the nova 5T.
+
+| # | Step | What I learn | Estimate | Actual |
+| --- | --- | --- | --- | --- |
+| [ ] 0 | The decisions above, except 5 (no code) | | 0.5 h | |
+| [ ] 1 | Set up: Android Studio, USB debugging on the nova 5T, the template app running on the phone | Gradle, the SDK, `adb`, how an Android project is laid out | 2–3 h | |
+| [ ] 2 | Kotlin basics, outside Android (small exercises) | `val` / `var`, types, null safety (`?`, `?.`, `?:`), functions and lambdas, `data class`, lists and `map` / `filter` | 4–6 h | |
+| [ ] 3 | Compose basics: one screen, a list of made-up games | composable functions, state (`remember`, `mutableStateOf`), recomposition, `LazyColumn` | 3–4 h | |
+
+### Milestone B: my real games in the list (steps 4–7, 6–9 h)
+
+**Done when:** the app lists the files in the phone's Emulation folder with clean titles.
+
+| # | Step | What I learn | Estimate | Actual |
+| --- | --- | --- | --- | --- |
+| [ ] 4 | Look by hand (no code): choose and install the emulators, and test how each one accepts "open this game" with `adb shell am start`. Then decision 5. | intents, activities, package names | 1–2 h | |
+| [ ] 5 | Folder access, the way decision 5 says; asked once, remembered | Android's storage rules, permissions, `content://` addresses vs paths | 2–3 h | |
+| [ ] 6 | The platforms file and the scan: every file with a platform's extensions becomes a game | reading and parsing a file (same idea as the laptop hub's step 6) | 2–3 h | |
+| [ ] 7 | Names from file names: `Title (Region) [ID].ext` | strings and `Regex` in Kotlin | 1 h | |
+
+### Milestone C: pick a game and play it (steps 8–10, 7–12 h)
+
+**Done when:** I find a game by its cover or by searching, tap it, and it starts in its emulator.
+
+| # | Step | What I learn | Estimate | Actual |
+| --- | --- | --- | --- | --- |
+| [ ] 8 | List + grid with a toggle, covers from a folder (`%i` pattern) | `LazyVerticalGrid`, loading images (probably the Coil library), keeping the selection | 3–4 h | |
+| [ ] 9 | Launch: picking a game opens it in its emulator | building an intent per platform, handing over the file, errors when the emulator is missing | 3–6 h | |
+| [ ] 10 | Search + platform filter | state hoisting, filtering a list | 1–2 h | |
+
+### Milestone D: finished v1 (steps 11–13, 5–8 h)
+
+**Done when:** the installed app works with the controller only, and nothing of it runs while I play.
+
+| # | Step | What I learn | Estimate | Actual |
+| --- | --- | --- | --- | --- |
+| [ ] 11 | Controller navigation: the whole app usable with a pad (D-pad moves, A opens, B goes back) | focus in Compose, key events | 2–3 h | |
+| [ ] 12 | The look: my wife's five colours as the app's theme, the app icon | Material theme, resources, adaptive icons | 2–3 h | |
+| [ ] 13 | Wrap-up: release version on the phone, check that nothing runs in the background while playing, README | build types, signing my own app | 1–2 h | |
+
+**Total: about 28–43 h.** Milestone A is mostly learning; from step 5 on it's like the laptop library again. Actual hours are written down after each step, as with the laptop hub.
+
+## Notes for the steps
+
+**Step 1**
+- The Android Studio project goes in the **root of this repo**. The folder isn't empty, so check `git status` and `git diff` before the first commit: the template brings its own `.gitignore`, and mine and the README must survive.
+
+**Step 4 decides decision 5 and step 9.**
+- Each emulator takes "open this game" differently: some open a plain file (a `VIEW` intent), some need their own activity name and an extra with the path, some may not support it at all. Each one is tested by hand before any code, as with the laptop library's step 1.
+- **Several laptop emulators have no Android version** (as far as I know: ares, mGBA, RMG, PCSX2, PrimeHack; to confirm). Candidates to test:
+
+  | Platform | On the laptop | To test on the phone |
+  | --- | --- | --- |
+  | NES, SNES, GB, GBA | ares, mGBA | RetroArch (one app, one core per console) |
+  | N64 | RMG | M64Plus FZ, or RetroArch |
+  | PSP | PPSSPP | PPSSPP |
+  | GameCube, Wii | Dolphin, PrimeHack | Dolphin |
+  | PS2 | PCSX2 | decided when the Snapdragon phone arrives; the nova 5T is too weak |
+
+- Known traps, from the notes of the ES-DE frontend, to check on my own phone: handing over the file through a temporary address was reported broken in Dolphin on Android 13 and later, and unreliable in M64Plus FZ. Its published launch rules, and Daijisho's, are good references for the exact commands.
+
+**Steps 5–9: what to test with**
+- On 23 Dec 2026 my dumps are GameCube, Wii and PS2 only: exactly what the nova 5T is weak at. The cartridges wait for the reader (about early January), the PSP games for a PSP.
+- Steps 5–8 don't need real games: **empty files with correct names** (`touch`) are enough, as on 16 Dec for the laptop.
+- Steps 4 and 9 need one real game per emulator: one of my own dumps, or a free homebrew game. For Dolphin, a GameCube dump that starts is enough, even if it runs slowly.
+
+**Step 9**
+- **Knowing when a game ends:** Android doesn't let an app watch another app's process. The app only sees that it's back in front, and that's enough without a timer: the library is simply there again.
+- Controls inside the games are set in each emulator, not in the hub.
+
+**Step 11**
+- The GameSir X5s isn't bought. The plan is to test with my wired Night Blossom pad through a USB-C adapter; whether the nova 5T accepts it is checked first.
+
+**Step 13**
+- **The signing key** is made once and never goes in git (`.gitignore` covers it). Lost key = the app can't be updated, only removed and installed again. It goes in the backup.
+- **Google's developer verification:** from 2027 it reaches more countries, and apps from unregistered developers get harder to install on Android phones. [Installing over `adb` stays the same](https://developer.android.com/developer-verification/guides), so my way of installing isn't affected. Check the rules again at this step.

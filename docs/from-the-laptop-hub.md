@@ -1,0 +1,73 @@
+# What comes from the laptop hub
+
+No code is shared (C and GTK there, Kotlin and Compose here), but the **rules** are the same, so one set of game files works in both. This page is the short version of those rules, with what has to differ on Android. Details: the laptop hub's [`library.md`](https://github.com/TomSwb/gaming_hub/blob/main/docs/library.md) and [`style.md`](https://github.com/TomSwb/gaming_hub/blob/main/docs/style.md). Back to the [README](../README.md).
+
+## File names (step 7)
+
+Every dump is named `Title (Region) [ID].ext`.
+
+| File | Title | Region | ID |
+| --- | --- | --- | --- |
+| `Sky Racers (Europe) [SLES-00001].iso` | Sky Racers | Europe | SLES-00001 |
+| `Moon Quest (Europe, Australia) [SCES-00002].iso` | Moon Quest | Europe, Australia | SCES-00002 |
+| `Star Garden 2 (Europe) [ABCP01].iso` | Star Garden 2 | Europe | ABCP01 |
+| `Odd name.iso` | Odd name | none | none |
+| `No region [TEST-1].iso` | No region [TEST-1] | none | none |
+
+- **Read from the end:** the last `[…]` is the ID, the `(…)` just before it the region, everything before that the title. A title with brackets of its own then doesn't break it.
+- **A name that doesn't fit is kept whole** (without the extension) as the title. There is always a title.
+- The extension is what comes after the **last** dot (`Captain Dot vs. Dr. Dash … .iso`); capitals don't matter.
+- NES, SNES and Game Boy files carry no ID, so theirs is the code on the cartridge label (`NES-XX-EUR`). Hyphens are fine.
+
+These five rows are ready-made tests for step 7.
+
+## The platforms file (step 6)
+
+One section per platform; its name is the platform shown in the library. On the laptop:
+
+```ini
+[GBA]
+folder=~/Emulation/roms/gba
+extensions=gba
+command=flatpak run io.mgba.mGBA -f %f
+icon=io.mgba.mGBA
+cover=~/Emulation/covers/gba/%i.png
+wide=~/Emulation/covers/wide/%i.jpg
+```
+
+| Key | On Android |
+| --- | --- |
+| `folder`, `cover`, `wide` | Same idea, but there's no `~`: paths start from the Emulation folder (`roms/gba`) |
+| `extensions` | Unchanged, separated by `;` |
+| `command` | Replaced by a launch line for an intent. Its format is written after step 4, once each emulator's needs are known |
+| `icon` | Probably not needed: Android can give an installed app's icon |
+
+Behaviour to keep: only the files directly in `folder` count (no subfolders); a missing folder is quiet; a section without `folder` or `extensions` is skipped with a message, and the others still load.
+
+So that the phone and the laptop can each have their own file, the phone's is not a copy of the laptop's `platforms.ini`.
+
+## Covers (step 8)
+
+- `%i` in the pattern is replaced by the game's ID. No ID or no file: my wife's controller is shown instead.
+- Covers are shown whole inside their slot, never stretched or cropped.
+- The format comes from the file's content, not its name (some `.jpg` files are PNGs).
+- **To do before step 8:** on the laptop the GameCube, Wii and PS2 covers sit in Dolphin's, PrimeHack's and PCSX2's own folders, not in `~/Emulation`. For the phone they get copied into `covers/<platform>/`.
+
+## The look (step 12)
+
+| Name | Hex | Role |
+| --- | --- | --- |
+| Ink | `#072B3D` | background |
+| Navy | `#3A5294` | buttons, selected row, empty cover slots; never text |
+| Sky | `#B4E0F4` | text |
+| Green | `#ADD18E` | accent: headings, active buttons, platform names |
+| Orchid | `#A167A5` | warnings, bold only |
+
+- Dark only.
+- Sky and green are about equally bright: never tell two states apart by those two colours alone.
+- In [`assets/branding/`](../assets/branding): `color_palette.jpg` and `remote_icon.svg` (the controller: app icon and cover placeholder). Copied from the laptop hub, where the originals live. Her break and eye icons aren't here: they belong to the timer.
+- The icon was clear on the laptop at 48 px and up; at 16 px the buttons blur into the body.
+
+## Not carried over
+
+The session loop, the three states (Ready / Plug in / Not installed) and live drives, `library.ini`, adding and editing games, Hide, and grouping. The laptop reads the GameCube / Wii disc header as a check on the file name; here the name alone is enough, since the files come from the laptop already checked.
