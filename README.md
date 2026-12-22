@@ -50,7 +50,7 @@ More: [Poco F8 Pro review with emulators](https://gbatemp.net/review/poco-f8-pro
 
 | File | What it covers |
 | --- | --- |
-| [`docs/plan.md`](docs/plan.md) | What v1 is, the open decisions, the 14 steps to v1 in four milestones, then Steam, estimates and progress |
+| [`docs/plan.md`](docs/plan.md) | What v1 is, the open decisions, the steps to v1 in four milestones, then Steam, estimates and progress |
 | [`docs/from-the-laptop-hub.md`](docs/from-the-laptop-hub.md) | The rules this app copies from the laptop hub: file names, platforms file, covers, colours, and what has to differ on Android |
 
 ## Credits

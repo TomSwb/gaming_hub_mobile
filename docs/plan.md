@@ -59,18 +59,18 @@ An Android version of the hub for my emulation games only: the library and the l
 
 Four milestones for v1, then Steam. Each ends with something I can see working.
 
-### Milestone A: first app (steps 0–3, 9.5–13.5 h)
+### Milestone A: first app (steps 0–3, 9–12.5 h)
 
-**Done when:** a list of made-up games, written by me, scrolls on the nova 5T.
+**Done when:** a list of games on the nova 5T shows clean titles, made by my own code from file names.
 
 | # | Step | What I learn | Estimate | Actual |
 | --- | --- | --- | --- | --- |
 | [ ] 0 | The decisions above, except 5 (no code). Done when I have no questions left | | 0.5 h | |
 | [ ] 1 | Set up: Android Studio, USB debugging on the nova 5T, the template app running on the phone | Gradle, the SDK, `adb`, how an Android project is laid out | 2–3 h | |
-| [ ] 2 | Kotlin basics, outside Android (small exercises) | `val` / `var`, types, null safety (`?`, `?.`, `?:`), functions and lambdas, `data class`, lists and `map` / `filter` | 4–6 h | |
-| [ ] 3 | Compose basics: one screen, a list of made-up games | composable functions, state (`remember`, `mutableStateOf`), recomposition, `LazyColumn` | 3–4 h | |
+| [ ] 2 | Kotlin by writing the app's logic, tested on the laptop, no phone needed: (a) a `Game` class and clean names from `Title (Region) [ID].ext`; (b) reading the text of a `platforms.ini`; (c) search, filter and A–Z sort on a list of games | `val` / `var`, types, `data class`, strings and `Regex`, null safety (`?`, `?.`, `?:`), lists, lambdas, `map` / `filter`, unit tests | 3.5–5 h | |
+| [ ] 3 | Compose basics: one screen, a list that uses the `Game` class and name code from step 2 on a few typed-in file names | composable functions, state (`remember`, `mutableStateOf`), recomposition, `LazyColumn` | 3–4 h | |
 
-### Milestone B: my real games in the list (steps 4–7, 6–9 h)
+### Milestone B: my real games in the list (steps 4–6, 4–6.5 h)
 
 **Done when:** the app lists the files in the phone's Emulation folder with clean titles.
 
@@ -78,10 +78,10 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 | --- | --- | --- | --- | --- |
 | [ ] 4 | Look by hand (no code): choose and install the emulators, and test how each one accepts "open this game" with `adb shell am start`. Then decision 5. | intents, activities, package names | 1–2 h | |
 | [ ] 5 | Folder access, the way decision 5 says; asked once, remembered | Android's storage rules, permissions, `content://` addresses vs paths | 2–3 h | |
-| [ ] 6 | The platforms file and the scan: every file with a platform's extensions becomes a game | reading and parsing a file (same idea as the laptop hub's step 6) | 2–3 h | |
-| [ ] 7 | Names from file names: `Title (Region) [ID].ext` | strings and `Regex` in Kotlin | 1 h | |
+| [ ] 6 | The scan: the real `platforms.ini` read from the phone (with step 2's code), and every file with a platform's extensions becomes a game | listing a folder, reading a file from the phone, error messages | 1–1.5 h | |
+| – 7 | Names from file names: **moved into step 2** (23 Dec) | | – | |
 
-### Milestone C: pick a game and play it (steps 8–10, 7–12 h)
+### Milestone C: pick a game and play it (steps 8–10, 7–11.5 h)
 
 **Done when:** I find a game by its cover or by searching, tap it, and it starts in its emulator.
 
@@ -89,7 +89,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 | --- | --- | --- | --- | --- |
 | [ ] 8 | List + grid with a toggle, covers from a folder (`%i` pattern) | `LazyVerticalGrid`, loading images (probably the Coil library), keeping the selection | 3–4 h | |
 | [ ] 9 | Launch: picking a game opens it in its emulator | building an intent per platform, handing over the file, errors when the emulator is missing | 3–6 h | |
-| [ ] 10 | Search + platform filter | state hoisting, filtering a list | 1–2 h | |
+| [ ] 10 | Search box + platform filter on the screen (the logic is from step 2) | state hoisting, text fields | 1–1.5 h | |
 
 ### Milestone D: finished v1 (steps 11–13, 5–8 h)
 
@@ -111,12 +111,17 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 | [ ] 15 | A `[Steam]` section in `platforms.ini`, and a launch line that uses the ID written **inside** the file instead of the file itself | reading a small file at launch, a number as an intent extra | 1–2 h | |
 | [ ] 16 | Covers and names: `.steam` files are named after the game only, without region or ID | a second way to find a cover | 0.5–1 h | |
 
-**Total for v1: about 28–43 h** (milestone E: 2–4 h more). Milestone A is mostly learning; from step 5 on it's like the laptop library again. Actual hours are written down after each step, as with the laptop hub.
+**Total for v1: about 25–39 h** (milestone E: 2–4 h more). Actual hours are written down after each step, as with the laptop hub.
 
 ## Notes for the steps
 
 **Step 1**
 - The Android Studio project goes in the **root of this repo**. The folder isn't empty, so check `git status` and `git diff` before the first commit: the template brings its own `.gitignore`, and mine and the README must survive.
+
+**Step 2: no throwaway code (decided 23 Dec)**
+- The first plan had 4–6 h of separate Kotlin exercises. Dropped: I learn the language by writing parts the app needs anyway, the ones that don't touch Android.
+- They run on the laptop as unit tests, in seconds. The name examples in [`from-the-laptop-hub.md`](from-the-laptop-hub.md) are the first tests, and they stay useful for the whole project.
+- The launch line isn't known before step 4: until then the code only stores its text.
 
 **Step 4 decides decision 5 and step 9.**
 - Each emulator takes "open this game" differently: some open a plain file (a `VIEW` intent), some need their own activity name and an extra with the path, some may not support it at all. Each one is tested by hand before any code, as with the laptop library's step 1.

@@ -2,7 +2,7 @@
 
 No code is shared (C and GTK there, Kotlin and Compose here), but the **rules** are the same, so one set of game files works in both. This page is the short version of those rules, with what has to differ on Android. Details: the laptop hub's [`library.md`](https://github.com/TomSwb/gaming_hub/blob/main/docs/library.md) and [`style.md`](https://github.com/TomSwb/gaming_hub/blob/main/docs/style.md). Back to the [README](../README.md).
 
-## File names (step 7)
+## File names (step 2)
 
 Every dump is named `Title (Region) [ID].ext`.
 
@@ -19,9 +19,9 @@ Every dump is named `Title (Region) [ID].ext`.
 - The extension is what comes after the **last** dot (`Captain Dot vs. Dr. Dash … .iso`); capitals don't matter.
 - NES, SNES and Game Boy files carry no ID, so theirs is the code on the cartridge label (`NES-XX-EUR`). Hyphens are fine.
 
-These five rows are ready-made tests for step 7.
+These five rows are ready-made tests for step 2.
 
-## The platforms file (step 6)
+## The platforms file (steps 2 and 6)
 
 One section per platform; its name is the platform shown in the library. On the laptop:
 
