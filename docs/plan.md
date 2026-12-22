@@ -24,7 +24,7 @@ An Android version of the hub for my emulation games only: the library and the l
 ## Devices
 
 - **Now, for learning and testing: the Huawei nova 5T** (YAL-L21, Kirin 980, Android 10 = API 29). Good enough to build and test the app, and to play everything up to PSP; GameCube and Wii depend on the game, PS2 is a try.
-- **Later: a Snapdragon phone** for PS2, GameCube and Wii (looked at on 19 Dec: Poco F8 Pro 512 GB + GameSir X5s; nothing bought). The aim is to switch phones without changing the code.
+- **Later: a Snapdragon phone** for PS2, GameCube and Wii (Poco F8 Pro 512 GB + GameSir X5s in mind, nothing bought: links in the [README](../README.md#phone-and-controller)). The aim is to switch phones without changing the code.
 - So the app targets **API 29 and newer** (`minSdk = 29`), to run on both. The two phones have different storage rules (decision 5), so steps 5 and 9 get checked again on the new one.
 
 ## Tools

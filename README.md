@@ -30,6 +30,19 @@ Nothing to build yet. The Android Studio project arrives with step 1 of the plan
 - **Written in:** Kotlin and Jetpack Compose.
 - **Installed:** from my laptop over USB (`adb`). No Play Store.
 
+## Phone and controller
+
+I build and test on my old Huawei nova 5T. It plays the light consoles well, but not all my games. To play all of them later, this is the pair I have in mind. **Nothing is bought.** Prices seen on 23 Dec 2026; they move a lot.
+
+| | Pick | Why | Price |
+| --- | --- | --- | --- |
+| Phone | [Xiaomi Poco F8 Pro, 512 GB](https://www.galaxus.ch/de/s1/product/xiaomi-poco-f8-pro-512-gb-black-659-dual-sim-5g-smartphone-65404280) | Snapdragon 8 Elite, 12 GB RAM; 512 GB because it has no microSD slot | ~CHF 510 (black) |
+| Controller | [GameSir X5s](https://www.galaxus.ch/en/s1/product/gamesir-x5s-wireless-controller-android-ios-pc-switch-switch-2-game-controllers-64848040) | the phone slides in the middle; analog triggers (GameCube needs them), sticks that don't drift, Bluetooth or USB-C cable | ~CHF 40 |
+
+**If that phone is gone by then:** any phone with a Snapdragon 8 Gen 2 or newer flagship chip, and 256 GB or more (512 GB for all my games at once). Not MediaTek, Exynos or Google Tensor: emulators work best on Snapdragon graphics.
+
+More: [Poco F8 Pro review with emulators](https://gbatemp.net/review/poco-f8-pro.2672/), [Snapdragon 8 Elite emulation test](https://www.androidauthority.com/samsung-galaxy-s25-ultra-emulator-test-3537850/), [X5s manual](https://gamesir.com/support/manuals/gamesir-x5s-wireless-mobile-game-controller).
+
 ## Documentation
 
 | File | What it covers |
