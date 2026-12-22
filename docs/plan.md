@@ -2,7 +2,7 @@
 
 An Android version of the hub for my emulation games only: the library and the launcher, in my wife's look, on a phone in a telescopic controller. Planned 19 Dec 2026 in the laptop hub's repo, moved here and completed on 23 Dec 2026. Back to the [README](../README.md).
 
-**Where I am:** step 0. Decisions 1–4 are made (5 waits for step 4); open until I have no questions left.
+**Where I am:** step 0 done (23 Dec 2026). Next: step 1, Android Studio and the starter app on the nova 5T.
 
 ## What it is, and what it isn't
 
@@ -65,7 +65,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 
 | # | Step | What I learn | Estimate | Actual |
 | --- | --- | --- | --- | --- |
-| [ ] 0 | The decisions above, except 5 (no code). Done when I have no questions left | | 0.5 h | |
+| [x] 0 | The decisions above, except 5 (no code). Done when I have no questions left | | 0.5 h | ~0.5 h |
 | [ ] 1 | Set up: Android Studio, USB debugging on the nova 5T, the template app running on the phone | Gradle, the SDK, `adb`, how an Android project is laid out | 2–3 h | |
 | [ ] 2 | Kotlin by writing the app's logic, tested on the laptop, no phone needed: (a) a `Game` class and clean names from `Title (Region) [ID].ext`; (b) reading the text of a `platforms.ini`; (c) search, filter and A–Z sort on a list of games | `val` / `var`, types, `data class`, strings and `Regex`, null safety (`?`, `?.`, `?:`), lists, lambdas, `map` / `filter`, unit tests | 3.5–5 h | |
 | [ ] 3 | Compose basics: one screen, a list that uses the `Game` class and name code from step 2 on a few typed-in file names | composable functions, state (`remember`, `mutableStateOf`), recomposition, `LazyColumn` | 3–4 h | |

@@ -8,7 +8,7 @@ The Android version of my [Gaming Hub](https://github.com/TomSwb/gaming_hub), fo
 
 It is also a learning project: Kotlin, Jetpack Compose and Android, all new to me.
 
-> 🚧 **Not started yet.** Planned 19 Dec 2026, repo created 23 Dec 2026. No code yet. Next: step 0, the open decisions. Plan and progress: [`docs/plan.md`](docs/plan.md).
+> 🚧 **Just started.** Planned 19 Dec 2026, decisions made 23 Dec 2026 (step 0). No code yet. Next: step 1, Android Studio and the starter app on my phone. Plan and progress: [`docs/plan.md`](docs/plan.md).
 
 #### Brief overview:
 
