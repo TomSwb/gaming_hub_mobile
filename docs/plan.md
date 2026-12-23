@@ -2,7 +2,7 @@
 
 An Android version of the hub for my emulation games only: the library and the launcher, in my wife's look, on a phone in a telescopic controller. Planned 19 Dec 2026 in the laptop hub's repo, moved here and completed on 23 Dec 2026. Back to the [README](../README.md).
 
-**Where I am:** step 0 done (23 Dec 2026). Next: step 1, Android Studio and the starter app on the nova 5T.
+**Where I am:** step 1 started (23 Dec 2026): Android Studio is installed and the starter project is in the repo. The app hasn't run on a device yet. Next: USB debugging on the nova 5T, then the starter app on it.
 
 ## What it is, and what it isn't
 
@@ -30,9 +30,9 @@ An Android version of the hub for my emulation games only: the library and the l
 ## Tools
 
 - **Kotlin** (the language) and **Jetpack Compose** (the UI toolkit: the UI is written as functions, no XML layouts).
-- **Android Studio** on Fedora. It brings Gradle (the build system), the Android SDK and `adb`. How to install it (Google's download or Flathub's Flatpak) is the first thing to settle in step 1.
+- **Android Studio** on Fedora. It brings Gradle (the build system), the Android SDK and `adb`. Installed from Google's download (decided 23 Dec), not Flathub's Flatpak: no sandbox between the app, `adb` and the terminal, and Google's guides match it.
 - **Library versions:** the ones the Android Studio template gives. Not upgraded unless something needs it.
-- **Testing on the real phone over USB** (`adb`), not Android Studio's phone emulator: that one is heavy on the ThinkPad, and the real phone has the real controller and the real emulators.
+- **Testing on the real phone over USB** (`adb`) first: it has the real controller and the real emulators. Android Studio's phone emulator is a second option for quick checks of a screen (decided 23 Dec); it's expected to be slow on the ThinkPad.
 - **No Play Store.** I install my own app on my own phone.
 - **I write all the code**, as with the laptop hub. Claude explains, points to the docs and reviews like a 42 correction, and writes these docs.
 
@@ -116,6 +116,9 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 ## Notes for the steps
 
 **Step 1**
+- **Done 23 Dec (~0.3 h so far):** Android Studio Rabbit 3 Patch 1 (2026.2.3) checked by SHA-256 and unpacked in `~/Applications/android-studio`, SDK in `~/Android/Sdk`, app menu icon, starter project (Empty Activity, Kotlin + Compose) created in the root and synced. My README, `.gitignore` and docs came through unchanged.
+- **Versions from the template:** Android Gradle Plugin 9.5.3, Gradle 9.6.0, Kotlin 2.2.10, Compose BOM 2026.02.01, compiled against API 37, `minSdk` 29.
+- **Left:** USB debugging on the nova 5T, the starter app running on it, then the same on the laptop emulator ("Medium Phone API 37.0", already created by the installer).
 - The Android Studio project goes in the **root of this repo**. The folder isn't empty, so check `git status` and `git diff` before the first commit: the template brings its own `.gitignore`, and mine and the README must survive.
 
 **Step 2: no throwaway code (decided 23 Dec)**
