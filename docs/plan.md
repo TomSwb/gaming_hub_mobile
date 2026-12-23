@@ -17,7 +17,7 @@ An Android version of the hub for my emulation games only: the library and the l
 - **No sound or power sections, no GameMode, no MangoHud.** They're Linux-only.
 - **No Steam games yet.** v1 is for emulation only; Steam comes right after it, as [milestone E](#milestone-e-steam-games-after-v1-steps-1416-about-24-h) (decided 23 Dec).
 
-**Later ideas (not planned):** edit dialog, hide, grouping by universe → series (as in the laptop library), a library file that remembers edits, saves shared between the laptop and the phone.
+**Later ideas (not planned):** edit dialog, hide, grouping by universe → series (as in the laptop library), a library file that remembers edits, and [saves synced with the laptop](#later-saves-synced-with-the-laptop) over USB.
 
 **Rule (the phone's version of "must not cost fps"):** the app does nothing while a game runs. No background service, no timers, nothing polling. Once the emulator is in front, the hub is asleep.
 
@@ -138,6 +138,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
   | GameCube, Wii | Dolphin, PrimeHack | Dolphin |
   | PS2 | PCSX2 | decided when the Snapdragon phone arrives; the nova 5T is at the limit |
 
+- **Saves count in the choice of emulator** (added 23 Dec), for the later [sync with the laptop](#later-saves-synced-with-the-laptop). For each emulator: where it keeps its in-game saves, whether `adb` can read **and** write that folder (Android protects some app folders), and whether its save format matches the laptop emulator's.
 - Known traps, from the notes of the ES-DE frontend, to check on my own phone: handing over the file through a temporary address was reported broken in Dolphin on Android 13 and later, and unreliable in M64Plus FZ. Its published launch rules, and Daijisho's, are good references for the exact commands.
 
 **Steps 5–9: what to test with**
@@ -164,3 +165,27 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 - GameNative runs my own Steam games on the phone. On 23 Dec 2026 it could save a `.steam` file per installed game (holding the Steam ID) and be started from another app with that ID. It changes fast: check again at step 14.
 - Best done on the future Snapdragon phone. The nova 5T may not run it: no results found for its graphics chip.
 - Each Steam game can need its own settings. Those are made in GameNative, not in the hub.
+
+## Later: saves synced with the laptop
+
+An idea from 23 Dec 2026, to build after v1, once there are real saves on both sides. Not in the estimates.
+
+**What it does:** I plug the phone into the laptop, press a button in the laptop hub, and the in-game saves are the same on both. A script copies them over `adb`: no cloud, no account, and nothing running on the phone, so the app's rule holds. The button and the script belong to the laptop hub.
+
+**Rules, so no progress is lost:**
+- **In-game saves only,** no save states: those usually break between emulators, or even versions.
+- **Back up both sides before every sync.**
+- **The newest save wins, except in a conflict:** if a game was played on both since the last sync, the script stops and asks which save to keep. It can't merge two saves. So it has to remember what each save looked like at the last sync.
+- **Emulators closed on both sides** during a sync, or they could write an old save over the new one.
+
+**What to expect per platform** (to test, not checked yet):
+
+| Platform | Laptop | Expected |
+| --- | --- | --- |
+| PSP | PPSSPP | Easy if the phone uses PPSSPP too: same save folders |
+| GameCube, Wii | Dolphin, PrimeHack | Good with Dolphin on the phone: same formats |
+| GB, GBA, NES, SNES | mGBA, ares | Usually the same data, but the file name or extension changes between emulators |
+| N64 | RMG | Depends on the phone emulator: some store saves differently |
+| PS2 | PCSX2 | Depends on the emulator chosen for the Snapdragon phone |
+
+**First thing to find out,** in step 4: whether `adb` can reach each emulator's save folder.
