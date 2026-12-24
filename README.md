@@ -8,7 +8,7 @@ The Android version of my [Gaming Hub](https://github.com/TomSwb/gaming_hub), fo
 
 It is also a learning project: Kotlin, Jetpack Compose and Android, all new to me.
 
-> 🚧 **Just started.** Planned 19 Dec 2026, decisions made 23 Dec 2026 (step 0). Android Studio's starter app runs on my phone (step 1, 24 Dec 2026), none of the app's own code yet. Next: the name code and its tests (step 2). Plan and progress: [`docs/plan.md`](docs/plan.md).
+> 🚧 **Just started.** Planned 19 Dec 2026, decisions made 23 Dec 2026 (step 0). Android Studio's starter app runs on my phone (step 1, 24 Dec 2026), and the first code of my own turns file names into clean titles, with tests (step 2, part a). Next: reading the platforms file (step 2, part b). Plan and progress: [`docs/plan.md`](docs/plan.md).
 
 #### Brief overview:
 

@@ -19,7 +19,7 @@ Every dump is named `Title (Region) [ID].ext`.
 - The extension is what comes after the **last** dot (`Captain Dot vs. Dr. Dash … .iso`); capitals don't matter.
 - NES, SNES and Game Boy files carry no ID, so theirs is the code on the cartridge label (`NES-XX-EUR`). Hyphens are fine.
 
-These five rows are ready-made tests for step 2.
+These five rows are the unit tests in `GameTest.kt` (step 2, part a, done 24 Dec 2026).
 
 ## The platforms file (steps 2 and 6)
 
