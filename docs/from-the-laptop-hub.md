@@ -39,10 +39,12 @@ wide=~/Emulation/covers/wide/%i.jpg
 | --- | --- |
 | `folder`, `cover`, `wide` | Same idea, but there's no `~`: paths start from the Emulation folder (`roms/gba`) |
 | `extensions` | Unchanged, separated by `;` |
-| `command` | Replaced by a launch line for an intent. Its format is written after step 4, once each emulator's needs are known |
+| `command` | Replaced by `launch`, a launch line for an intent, stored as plain text for now. Its format is written after step 4, once each emulator's needs are known |
 | `icon` | Probably not needed: Android can give an installed app's icon |
 
 Behaviour to keep: only the files directly in `folder` count (no subfolders); a missing folder is quiet; a section without `folder` or `extensions` is skipped with a message, and the others still load.
+
+The reader is `platformsFromText` in `Platform.kt` (step 2, part b, done 24 Dec 2026). Lines starting with `#` are comments, spaces around `=` are fine, and extensions can have spaces or capitals (`iso; CSO`).
 
 So that the phone and the laptop can each have their own file, the phone's is not a copy of the laptop's `platforms.ini`.
 

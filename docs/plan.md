@@ -2,7 +2,7 @@
 
 An Android version of the hub for my emulation games only: the library and the launcher, in my wife's look, on a phone in a telescopic controller. Planned 19 Dec 2026 in the laptop hub's repo, moved here and completed on 23 Dec 2026. Back to the [README](../README.md).
 
-**Where I am:** step 1 done (24 Dec 2026): the starter app runs on the nova 5T and on the laptop emulator. Step 2, part a done the same day: a `Game` class and clean names from file names, with five tests. Next: step 2, part b, reading the text of a `platforms.ini`.
+**Where I am:** step 1 done (24 Dec 2026): the starter app runs on the nova 5T and on the laptop emulator. Step 2, part a done the same day: a `Game` class and clean names from file names, with five tests. Part b too: reading the text of a `platforms.ini`, with three tests. Next: step 2, part c, search, platform filter and A–Z sort.
 
 ## What it is, and what it isn't
 
@@ -67,7 +67,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 | --- | --- | --- | --- | --- |
 | [x] 0 | The decisions above, except 5 (no code). Done when I have no questions left | | 0.5 h | ~0.5 h |
 | [x] 1 | Set up: Android Studio, USB debugging on the nova 5T, the template app running on the phone | Gradle, the SDK, `adb`, how an Android project is laid out | 2–3 h | ~0.7 h |
-| [ ] 2 | Kotlin by writing the app's logic, tested on the laptop, no phone needed: (a) a `Game` class and clean names from `Title (Region) [ID].ext`; (b) reading the text of a `platforms.ini`; (c) search, filter and A–Z sort on a list of games | `val` / `var`, types, `data class`, strings and `Regex`, null safety (`?`, `?.`, `?:`), lists, lambdas, `map` / `filter`, unit tests | 3.5–5 h | a: ~0.6 h |
+| [ ] 2 | Kotlin by writing the app's logic, tested on the laptop, no phone needed: (a) a `Game` class and clean names from `Title (Region) [ID].ext`; (b) reading the text of a `platforms.ini`; (c) search, filter and A–Z sort on a list of games | `val` / `var`, types, `data class`, strings and `Regex`, null safety (`?`, `?.`, `?:`), lists, lambdas, `map` / `filter`, unit tests | 3.5–5 h | a: ~0.6 h, b: ~0.9 h |
 | [ ] 3 | Compose basics: one screen, a list that uses the `Game` class and name code from step 2 on a few typed-in file names | composable functions, state (`remember`, `mutableStateOf`), recomposition, `LazyColumn` | 3–4 h | |
 
 ### Milestone B: my real games in the list (steps 4–6, 4–6.5 h)
@@ -125,7 +125,8 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 - The first plan had 4–6 h of separate Kotlin exercises. Dropped: I learn the language by writing parts the app needs anyway, the ones that don't touch Android.
 - They run on the laptop as unit tests, in seconds. The name examples in [`from-the-laptop-hub.md`](from-the-laptop-hub.md) are the first tests, and they stay useful for the whole project.
 - **Part a, done 24 Dec (~0.6 h):** `Game.kt` has the `Game` data class (`title`, and `region` and `id` that can be `null`) and `gameFromFileName`, which removes the extension and matches the rest against one `Regex`. A name that doesn't fit is kept whole as the title. `GameTest.kt` has the five examples as unit tests, all passing.
-- To run the tests: the green arrow next to `class GameTest` in Android Studio, no phone needed.
+- **Part b, done 24 Dec (~0.9 h):** `Platform.kt` has the `Platform` data class and `platformsFromText`, which cuts the text into sections and gives back the platforms plus a message for each section skipped (no `folder` or no `extensions`). `PlatformTest.kt` has three tests, all passing. The format it reads: [`from-the-laptop-hub.md`](from-the-laptop-hub.md#the-platforms-file-steps-2-and-6).
+- To run the tests: the green arrow next to `class GameTest` or `class PlatformTest` in Android Studio, no phone needed. The button in the top bar runs whatever was selected last.
 - The launch line isn't known before step 4: until then the code only stores its text.
 
 **Step 4 decides decision 5 and step 9.**
