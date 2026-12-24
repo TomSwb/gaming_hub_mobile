@@ -1,0 +1,18 @@
+package ch.bitminded.gaminghub.mobile
+
+fun List<Game>.searchTitle(query: String): List<Game> {
+    val text = query.trim()
+
+    return filter { it.title.contains(text, ignoreCase = true) }
+}
+
+fun List<Game>.filterPlatform(platform: String?): List<Game> {
+    if (platform == null) {
+        return this
+    }
+    return filter { it.platform == platform }
+}
+
+fun List<Game>.sortByTitle(): List<Game> {
+    return sortedBy { it.title.lowercase() }
+}

@@ -41,7 +41,7 @@ class PlatformTest {
     }
 
     @Test
-    fun brokenSetionIsSkipped() {
+    fun brokenSectionIsSkipped() {
         val text = """
             [GBA]
             folder=roms/gba
