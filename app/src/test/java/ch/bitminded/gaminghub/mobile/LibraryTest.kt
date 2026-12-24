@@ -30,10 +30,10 @@ class LibraryTest {
 
     @Test
     fun gamesAreSortedByTitle() {
-        val titles = games.sortByTitle().map { it.title }
+        val titles = games.sortedByTitle().map { it.title }
         val pspTitles = games.filterPlatform("PSP")
             .searchTitle("r")
-            .sortByTitle()
+            .sortedByTitle()
             .map { it.title }
 
         assertEquals(listOf("captain Dot", "Moon Quest", "Sky Racers", "Star Garden 2"), titles)

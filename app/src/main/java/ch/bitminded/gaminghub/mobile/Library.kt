@@ -13,6 +13,6 @@ fun List<Game>.filterPlatform(platform: String?): List<Game> {
     return filter { it.platform == platform }
 }
 
-fun List<Game>.sortByTitle(): List<Game> {
+fun List<Game>.sortedByTitle(): List<Game> {
     return sortedBy { it.title.lowercase() }
 }
