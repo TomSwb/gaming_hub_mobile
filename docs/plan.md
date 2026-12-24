@@ -2,7 +2,7 @@
 
 An Android version of the hub for my emulation games only: the library and the launcher, in my wife's look, on a phone in a telescopic controller. Planned 19 Dec 2026 in the laptop hub's repo, moved here and completed on 23 Dec 2026. Back to the [README](../README.md).
 
-**Where I am:** step 1 started (23 Dec 2026): Android Studio is installed and the starter project is in the repo. The app hasn't run on a device yet. Next: USB debugging on the nova 5T, then the starter app on it.
+**Where I am:** step 1 done (24 Dec 2026): the starter app runs on the nova 5T and on the laptop emulator. Next: step 2, Kotlin by writing the app's logic, starting with clean names.
 
 ## What it is, and what it isn't
 
@@ -66,7 +66,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 | # | Step | What I learn | Estimate | Actual |
 | --- | --- | --- | --- | --- |
 | [x] 0 | The decisions above, except 5 (no code). Done when I have no questions left | | 0.5 h | ~0.5 h |
-| [ ] 1 | Set up: Android Studio, USB debugging on the nova 5T, the template app running on the phone | Gradle, the SDK, `adb`, how an Android project is laid out | 2–3 h | |
+| [x] 1 | Set up: Android Studio, USB debugging on the nova 5T, the template app running on the phone | Gradle, the SDK, `adb`, how an Android project is laid out | 2–3 h | ~0.7 h |
 | [ ] 2 | Kotlin by writing the app's logic, tested on the laptop, no phone needed: (a) a `Game` class and clean names from `Title (Region) [ID].ext`; (b) reading the text of a `platforms.ini`; (c) search, filter and A–Z sort on a list of games | `val` / `var`, types, `data class`, strings and `Regex`, null safety (`?`, `?.`, `?:`), lists, lambdas, `map` / `filter`, unit tests | 3.5–5 h | |
 | [ ] 3 | Compose basics: one screen, a list that uses the `Game` class and name code from step 2 on a few typed-in file names | composable functions, state (`remember`, `mutableStateOf`), recomposition, `LazyColumn` | 3–4 h | |
 
@@ -116,9 +116,9 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 ## Notes for the steps
 
 **Step 1**
-- **Done 23 Dec (~0.3 h so far):** Android Studio Rabbit 3 Patch 1 (2026.2.3) checked by SHA-256 and unpacked in `~/Applications/android-studio`, SDK in `~/Android/Sdk`, app menu icon, starter project (Empty Activity, Kotlin + Compose) created in the root and synced. My README, `.gitignore` and docs came through unchanged.
+- **Done 23 Dec:** Android Studio Rabbit 3 Patch 1 (2026.2.3) checked by SHA-256 and unpacked in `~/Applications/android-studio`, SDK in `~/Android/Sdk`, app menu icon, starter project (Empty Activity, Kotlin + Compose) created in the root and synced. My README, `.gitignore` and docs came through unchanged.
 - **Versions from the template:** Android Gradle Plugin 9.5.3, Gradle 9.6.0, Kotlin 2.2.10, Compose BOM 2026.02.01, compiled against API 37, `minSdk` 29.
-- **Left:** USB debugging on the nova 5T, the starter app running on it, then the same on the laptop emulator ("Medium Phone API 37.0", already created by the installer).
+- **Done 24 Dec:** USB debugging on the nova 5T, the starter app running on it, then on the laptop emulator ("Medium Phone API 37.0"), and a tour of the project (folders, build files, manifest, `MainActivity.kt`). `adb` is in `~/Android/Sdk/platform-tools`; Fedora needed no USB rule for the nova.
 - The Android Studio project goes in the **root of this repo**. The folder isn't empty, so check `git status` and `git diff` before the first commit: the template brings its own `.gitignore`, and mine and the README must survive.
 
 **Step 2: no throwaway code (decided 23 Dec)**

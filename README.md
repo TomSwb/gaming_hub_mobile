@@ -8,7 +8,7 @@ The Android version of my [Gaming Hub](https://github.com/TomSwb/gaming_hub), fo
 
 It is also a learning project: Kotlin, Jetpack Compose and Android, all new to me.
 
-> 🚧 **Just started.** Planned 19 Dec 2026, decisions made 23 Dec 2026 (step 0). The repo holds Android Studio's starter project, none of the app's own code yet. Next: the starter app running on my phone (step 1). Plan and progress: [`docs/plan.md`](docs/plan.md).
+> 🚧 **Just started.** Planned 19 Dec 2026, decisions made 23 Dec 2026 (step 0). Android Studio's starter app runs on my phone (step 1, 24 Dec 2026), none of the app's own code yet. Next: the name code and its tests (step 2). Plan and progress: [`docs/plan.md`](docs/plan.md).
 
 #### Brief overview:
 
@@ -24,7 +24,11 @@ Not in v1: session timer and breaks, live stats, sound and power sections, which
 
 ## Instructions
 
-Only Android Studio's starter app for now: open this folder in Android Studio and let Gradle sync. The full instructions come at the end of step 1.
+Only the starter app for now. To build and run it:
+
+1. Install [Android Studio](https://developer.android.com/studio), open this folder in it, and wait for the Gradle sync.
+2. On the phone, turn on [USB debugging](https://developer.android.com/studio/debug/dev-options), plug it in and approve the computer.
+3. Pick the phone in the top bar and click **Run**.
 
 - **Runs on:** Android 10 (API 29) and newer.
 - **Written in:** Kotlin and Jetpack Compose.
