@@ -148,7 +148,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
   | N64 | RMG | M64Plus FZ, or RetroArch |
   | PSP | PPSSPP | PPSSPP |
   | GameCube, Wii | Dolphin, PrimeHack | Dolphin |
-  | PS2 | PCSX2 | decided when the Snapdragon phone arrives; the nova 5T is at the limit |
+  | PS2 | PCSX2 | to choose in step 4 (decided 26 Dec: tested on the nova 5T too, no longer waiting for the Snapdragon phone). The nova is at the limit, so it starts with one small game; needs my own PS2 BIOS on the phone |
 
 - **Saves count in the choice of emulator** (added 23 Dec), for the later [sync with the laptop](#later-saves-synced-with-the-laptop). For each emulator: where it keeps its in-game saves, whether `adb` can read **and** write that folder (Android protects some app folders), and whether its save format matches the laptop emulator's.
 - Known traps, from the notes of the ES-DE frontend, to check on my own phone: handing over the file through a temporary address was reported broken in Dolphin on Android 13 and later, and unreliable in M64Plus FZ. Its published launch rules, and Daijisho's, are good references for the exact commands.
@@ -198,6 +198,6 @@ An idea from 23 Dec 2026, to build after v1, once there are real saves on both s
 | GameCube, Wii | Dolphin, PrimeHack | Good with Dolphin on the phone: same formats |
 | GB, GBA, NES, SNES | mGBA, ares | Usually the same data, but the file name or extension changes between emulators |
 | N64 | RMG | Depends on the phone emulator: some store saves differently |
-| PS2 | PCSX2 | Depends on the emulator chosen for the Snapdragon phone |
+| PS2 | PCSX2 | Depends on the emulator chosen in step 4 |
 
 **First thing to find out,** in step 4: whether `adb` can reach each emulator's save folder.
