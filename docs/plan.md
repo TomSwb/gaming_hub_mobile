@@ -136,7 +136,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 - `SampleGames.kt` has 17 made-up file names with a platform each, turned into games by `gameFromFileName` and sorted. `MainActivity` uses it until the scan (step 6); after that, only the previews do.
 - The tap only selects for now. Step 9 changes what it does in `GameList`; the row just reports it.
 - Checked on the nova 5T: nothing hidden by the system bars, scrolling, one highlight at a time, and the selection kept when its row scrolls off the screen and back.
-- **To clean up:** the commit also added two dependencies the app doesn't need (`androidx.compose.runtime` 1.13.1 and a second `material3`, 1.5.0, with versions of their own). The Compose BOM already chooses those versions.
+- **Watch out with Alt+Enter:** choose "Import", not "Add dependency". Two dependencies the app doesn't need (`androidx.compose.runtime` and a second `material3`, with versions of their own) got in with this step's commit and were removed the same evening. The Compose BOM already chooses those versions.
 
 **Step 4 decides decision 5 and step 9.**
 - Each emulator takes "open this game" differently: some open a plain file (a `VIEW` intent), some need their own activity name and an extra with the path, some may not support it at all. Each one is tested by hand before any code, as with the laptop library's step 1.
