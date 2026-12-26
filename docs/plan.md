@@ -2,7 +2,7 @@
 
 An Android version of the hub for my emulation games only: the library and the launcher, in my wife's look, on a phone in a telescopic controller. Planned 19 Dec 2026 in the laptop hub's repo, moved here and completed on 23 Dec 2026. Back to the [README](../README.md).
 
-**Where I am:** steps 1 and 2 done (24 Dec 2026): the starter app runs on the nova 5T and on the laptop emulator, and the app's logic is written and tested on the laptop (clean names, the platforms file, search, filter and sort). Next: step 3, Compose basics, a first screen with a list of games.
+**Where I am:** milestone A done (26 Dec 2026): the app shows a scrolling A–Z list of made-up games on the nova 5T, with clean titles made by my own code, and a tap highlights a game. Next: step 4, look by hand at the emulators (no code), then decision 5.
 
 ## What it is, and what it isn't
 
@@ -68,7 +68,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 | [x] 0 | The decisions above, except 5 (no code). Done when I have no questions left | | 0.5 h | ~0.5 h |
 | [x] 1 | Set up: Android Studio, USB debugging on the nova 5T, the template app running on the phone | Gradle, the SDK, `adb`, how an Android project is laid out | 2–3 h | ~0.7 h |
 | [x] 2 | Kotlin by writing the app's logic, tested on the laptop, no phone needed: (a) a `Game` class and clean names from `Title (Region) [ID].ext`; (b) reading the text of a `platforms.ini`; (c) search, filter and A–Z sort on a list of games | `val` / `var`, types, `data class`, strings and `Regex`, null safety (`?`, `?.`, `?:`), lists, lambdas, `map` / `filter`, unit tests | 3.5–5 h | ~1.9 h |
-| [ ] 3 | Compose basics: one screen, a list that uses the `Game` class and name code from step 2 on a few typed-in file names | composable functions, state (`remember`, `mutableStateOf`), recomposition, `LazyColumn` | 3–4 h | |
+| [x] 3 | Compose basics: one screen, a list that uses the `Game` class and name code from step 2 on a few typed-in file names | composable functions, state (`remember`, `mutableStateOf`), recomposition, `LazyColumn` | 3–4 h | ~1.1 h |
 
 ### Milestone B: my real games in the list (steps 4–6, 4–6.5 h)
 
@@ -129,6 +129,14 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 - **Part c, done 24 Dec (~0.4 h):** `Library.kt` has three functions on a `List<Game>` that can be chained: `searchTitle` (capitals and outer spaces don't matter, an empty search keeps everything), `filterPlatform` (`null` = all platforms) and `sortedByTitle`. `Game` got a `platform`, empty until the scan fills it in (step 6). `LibraryTest.kt` has three tests, all passing: 11 in total for step 2.
 - To run the tests: the green arrow next to a test class (`GameTest`, `PlatformTest`, `LibraryTest`) in Android Studio, no phone needed. The button in the top bar runs whatever was selected last.
 - The launch line isn't known before step 4: until then the code only stores its text.
+
+**Step 3, done 26 Dec (~1.1 h)**
+- `GameList.kt` has `GameRow` (one game: the title over the platform, tappable, coloured when selected) and `GameList` (a `LazyColumn` of rows, which remembers the selected game), each with a preview. `MainActivity` shows the list; the starter's `Greeting` is gone.
+- **The second line is the platform, not the region** (decided 26 Dec), as in the laptop library. The region is still read from the file name.
+- `SampleGames.kt` has 17 made-up file names with a platform each, turned into games by `gameFromFileName` and sorted. `MainActivity` uses it until the scan (step 6); after that, only the previews do.
+- The tap only selects for now. Step 9 changes what it does in `GameList`; the row just reports it.
+- Checked on the nova 5T: nothing hidden by the system bars, scrolling, one highlight at a time, and the selection kept when its row scrolls off the screen and back.
+- **To clean up:** the commit also added two dependencies the app doesn't need (`androidx.compose.runtime` 1.13.1 and a second `material3`, 1.5.0, with versions of their own). The Compose BOM already chooses those versions.
 
 **Step 4 decides decision 5 and step 9.**
 - Each emulator takes "open this game" differently: some open a plain file (a `VIEW` intent), some need their own activity name and an extra with the path, some may not support it at all. Each one is tested by hand before any code, as with the laptop library's step 1.

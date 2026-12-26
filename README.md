@@ -8,7 +8,7 @@ The Android version of my [Gaming Hub](https://github.com/TomSwb/gaming_hub), fo
 
 It is also a learning project: Kotlin, Jetpack Compose and Android, all new to me.
 
-> 🚧 **Just started.** Planned 19 Dec 2026, decisions made 23 Dec 2026 (step 0). Android Studio's starter app runs on my phone (step 1, 24 Dec 2026), and the app's logic is written and tested on the laptop: clean titles from file names, the platforms file, search, filter and sort (step 2, same day). Next: a first screen with a list of games (step 3). Plan and progress: [`docs/plan.md`](docs/plan.md).
+> 🚧 **In progress: the first of four milestones is done** (26 Dec 2026). The app shows a scrolling A–Z list of made-up games on my phone, with clean titles made from file names, and a tap highlights a game. The logic for the platforms file, search and filter is written and tested, but not on the screen yet. Next: trying out the emulators by hand (step 4). Plan and progress: [`docs/plan.md`](docs/plan.md).
 
 #### Brief overview:
 
@@ -24,7 +24,7 @@ Not in v1: session timer and breaks, live stats, sound and power sections, which
 
 ## Instructions
 
-Only the starter app for now. To build and run it:
+For now, the app shows a list of made-up games. To build and run it:
 
 1. Install [Android Studio](https://developer.android.com/studio), open this folder in it, and wait for the Gradle sync.
 2. On the phone, turn on [USB debugging](https://developer.android.com/studio/debug/dev-options), plug it in and approve the computer.
