@@ -11,6 +11,13 @@ sealed interface ScanResult {
     ) : ScanResult
 }
 
+fun coverPath(platform: Platform, id: String?): String? {
+    if (id == null) {
+        return null
+    }
+    return platform.cover?.replace("%i", id)
+}
+
 fun gamesFromFileNames(platform: Platform, fileNames: List<String>): List<Game> {
     val matching = fileNames.filter {
         it.substringAfterLast('.', "")
@@ -18,7 +25,11 @@ fun gamesFromFileNames(platform: Platform, fileNames: List<String>): List<Game> 
     }
 
     return matching.map {
-        gameFromFileName(it).copy(platform = platform.name)
+        val game = gameFromFileName(it)
+        game.copy(
+            platform = platform.name,
+            cover = coverPath(platform, game.id),
+        )
     }
 }
 

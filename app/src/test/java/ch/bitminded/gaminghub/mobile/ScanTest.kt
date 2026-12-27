@@ -64,4 +64,21 @@ class ScanTest {
     fun missingPlatformsFileIsReported() {
         assertEquals(ScanResult.NoPlatformsFile, scanGames(folder.root))
     }
+
+    @Test
+    fun gameGetTheirCover() {
+        val platform = Platform(
+            "NES", "roms/nes",
+            listOf("nes"), "covers/nes/%i.png",
+            null, null
+        )
+        val fileNames = listOf(
+            "Zebra Express (Europe) [TEST-4].nes",
+            "Odd name.nes",
+        )
+        val covers = gamesFromFileNames(platform, fileNames).map{ it.cover }
+
+        assertEquals(listOf("covers/nes/TEST-4.png", null), covers)
+        assertEquals(null, coverPath(platform.copy(cover = null), "TEST-4"))
+    }
 }

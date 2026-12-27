@@ -5,6 +5,7 @@ data class Game(
     val region: String?,
     val id: String?,
     val platform: String = "",
+    val cover: String? = null,
 )
 
 private val NAME_PATTERN = Regex(
