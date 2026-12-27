@@ -39,7 +39,7 @@ wide=~/Emulation/covers/wide/%i.jpg
 | --- | --- |
 | `folder`, `cover`, `wide` | Same idea, but there's no `~`: paths start from the Emulation folder (`roms/gba`) |
 | `extensions` | Unchanged, separated by `;` |
-| `command` | Replaced by `launch`, a launch line for an intent, stored as plain text for now. Its format is written after step 4, once each emulator's needs are known |
+| `command` | Replaced by `launch`, a launch line for an intent, see [below](#the-launch-line-step-9) |
 | `icon` | Probably not needed: Android can give an installed app's icon |
 
 Behaviour to keep: only the files directly in `folder` count (no subfolders); a missing folder is quiet; a section without `folder` or `extensions` is skipped with a message, and the others still load.
@@ -47,6 +47,31 @@ Behaviour to keep: only the files directly in `folder` count (no subfolders); a 
 The reader is `platformsFromText` in `Platform.kt` (step 2, part b, done 24 Dec 2026). Lines starting with `#` are comments, spaces around `=` are fine, and extensions can have spaces or capitals (`iso; CSO`).
 
 So that the phone and the laptop can each have their own file, the phone's is not a copy of the laptop's `platforms.ini`.
+
+## The launch line (step 9)
+
+Decided 27 Dec 2026, after trying every emulator by hand: **the same words as `adb shell am start`**, so a line can be tested from the laptop before it goes into the file. The real lines are in [`emulators.md`](emulators.md#the-launch-lines).
+
+```ini
+launch=-n org.example.emulator/.GameActivity -a android.intent.action.VIEW --es file %f
+```
+
+| Word | Means |
+| --- | --- |
+| `-n package/activity` | which app and which of its screens. A leading dot stands for the package name |
+| `-a action` | what to do, e.g. `android.intent.action.VIEW`. Optional |
+| `-d address` | the intent's data. Optional |
+| `--es name value` | an extra: a named text. As many as needed |
+
+| Placeholder | Becomes |
+| --- | --- |
+| `%f` | the game's full path, as on the laptop |
+| `%u` | the game's `content://` address, made from the path (ARMSX2) |
+| `%t` | reserved for Steam (step 15): the text inside the file |
+
+- **Split at the spaces first, fill in the placeholders after.** A game name with spaces then stays in one piece, and the line needs no quotes.
+- A number as an extra (`--ei`) can be added for Steam if it needs one.
+- The other idea, one key per part (`package=`, `activity=`, …), was dropped: up to six lines per platform.
 
 ## Covers (step 8)
 

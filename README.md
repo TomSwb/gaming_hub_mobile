@@ -8,7 +8,7 @@ The Android version of my [Gaming Hub](https://github.com/TomSwb/gaming_hub), fo
 
 It is also a learning project: Kotlin, Jetpack Compose and Android, all new to me.
 
-> 🚧 **In progress: the first of four milestones is done** (26 Dec 2026). The app shows a scrolling A–Z list of made-up games on my phone, with clean titles made from file names, and a tap highlights a game. The logic for the platforms file, search and filter is written and tested, but not on the screen yet. Next: trying out the emulators by hand (step 4). Plan and progress: [`docs/plan.md`](docs/plan.md).
+> 🚧 **In progress: the first of four milestones is done, and an emulator is chosen for every platform** (27 Dec 2026). The app shows a scrolling A–Z list of made-up games on my phone, with clean titles made from file names, and a tap highlights a game. The logic for the platforms file, search and filter is written and tested, but not on the screen yet. Next: reading the phone's game folder (step 5). Plan and progress: [`docs/plan.md`](docs/plan.md).
 
 #### Brief overview:
 
@@ -54,6 +54,7 @@ More: [Poco F8 Pro review with emulators](https://gbatemp.net/review/poco-f8-pro
 
 | File | What it covers |
 | --- | --- |
+| [`docs/emulators.md`](docs/emulators.md) | The emulator for each platform, how each one opens a game, its settings and its saves |
 | [`docs/plan.md`](docs/plan.md) | What v1 is, the open decisions, the steps to v1 in four milestones, then Steam, estimates and progress |
 | [`docs/from-the-laptop-hub.md`](docs/from-the-laptop-hub.md) | The rules this app copies from the laptop hub: file names, platforms file, covers, colours, and what has to differ on Android |
 

@@ -2,7 +2,7 @@
 
 An Android version of the hub for my emulation games only: the library and the launcher, in my wife's look, on a phone in a telescopic controller. Planned 19 Dec 2026 in the laptop hub's repo, moved here and completed on 23 Dec 2026. Back to the [README](../README.md).
 
-**Where I am:** milestone A done (26 Dec 2026): the app shows a scrolling A–Z list of made-up games on the nova 5T, with clean titles made by my own code, and a tap highlights a game. Next: step 4, look by hand at the emulators (no code), then decision 5.
+**Where I am:** milestone A done (26 Dec 2026): the app shows a scrolling A–Z list of made-up games on the nova 5T, with clean titles made by my own code, and a tap highlights a game. Step 4 done (27 Dec): an emulator chosen for every platform, each started from the laptop with `adb`, and decision 5 taken (real paths). Next: step 5, folder access.
 
 ## What it is, and what it isn't
 
@@ -23,7 +23,7 @@ An Android version of the hub for my emulation games only: the library and the l
 
 ## Devices
 
-- **Now, for learning and testing: the Huawei nova 5T** (YAL-L21, Kirin 980, Android 10 = API 29). Good enough to build and test the app, and to play everything up to PSP; GameCube and Wii depend on the game, PS2 is a try.
+- **Now, for learning and testing: the Huawei nova 5T** (YAL-L21, Kirin 980, Android 10 = API 29). Good enough to build and test the app, and to play everything up to PSP; GameCube and Wii depend on the game. The one small PS2 game tried is playable with lighter graphics settings, and the graphics chip is the limit.
 - **Later: a Snapdragon phone** for PS2, GameCube and Wii (Poco F8 Pro 512 GB + GameSir X5s in mind, nothing bought: links in the [README](../README.md#phone-and-controller)). The aim is to switch phones without changing the code.
 - So the app targets **API 29 and newer** (`minSdk = 29`), to run on both. The two phones have different storage rules (decision 5), so steps 5 and 9 get checked again on the new one.
 
@@ -38,15 +38,15 @@ An Android version of the hub for my emulation games only: the library and the l
 
 ## Decisions (step 0)
 
-**Step 0 ends when I have no questions left**, not just when the table is filled in (decision 5 waits for step 4).
+**Step 0 ends when I have no questions left**, not just when the table is filled in (decision 5 waited for step 4).
 
 | # | Question | Options | Status |
 | --- | --- | --- | --- |
 | 1 | Where the code lives | (A) its own repo; (B) an `android/` folder in `gaming_hub` | **Decided 23 Dec: A**, this repo (private) |
 | 2 | Application id | e.g. `ch.bitminded.gaminghub.mobile` | **Decided 23 Dec: `ch.bitminded.gaminghub.mobile`.** Same domain as the laptop hub (`ch.bitminded.GamingHub`), all lowercase as usual on Android. Never changes: with another id, Android sees another app. |
 | 3 | Where the games live on the phone | e.g. `Emulation/roms/<platform>/` on internal storage | **Decided 23 Dec: `Emulation/` on internal storage**, with `roms/<platform>/` and `covers/<platform>/` inside, the laptop's layout and folder names. Only the games I want on the phone get copied. |
-| 4 | How the platforms are described | (A) a `platforms.ini` in the Emulation folder, the laptop's format plus an Android launch line; (B) built into the app | **Decided 23 Dec: A.** I know the format, and adding or changing an emulator needs no rebuild. The launch line's format is written after step 4. |
-| 5 | How the app reads the folder (added 23 Dec) | (A) real paths, with the "all files" permission; (B) the system folder picker, which gives `content://` addresses | Open, **decided after step 4**, see below. |
+| 4 | How the platforms are described | (A) a `platforms.ini` in the Emulation folder, the laptop's format plus an Android launch line; (B) built into the app | **Decided 23 Dec: A.** I know the format, and adding or changing an emulator needs no rebuild. The launch line's format (decided 27 Dec): [`from-the-laptop-hub.md`](from-the-laptop-hub.md#the-launch-line-step-9). |
+| 5 | How the app reads the folder (added 23 Dec) | (A) real paths, with the "all files" permission; (B) the system folder picker, which gives `content://` addresses | **Decided 27 Dec: A, real paths**, see below. |
 
 **About decision 5.** The 19 Dec plan assumed B. A is possible too, because this app never goes on the Play Store, which is where that permission is restricted:
 - **Android 11 and newer:** the [all files access](https://developer.android.com/training/data-storage/manage-all-files) permission, switched on once in the phone's settings.
@@ -54,6 +54,8 @@ An Android version of the hub for my emulation games only: the library and the l
 - **For A:** ordinary file reading, like on the laptop. **Against:** two cases to handle, and the app can see all shared files.
 - **For B:** the app sees one folder only, and it works the same on both phones. **Against:** a new way of reading files to learn, slower on big folders.
 - What decides it is what the emulators accept (step 4): a path, a `content://` address, or one or the other depending on the emulator.
+
+**Decided 27 Dec: A.** On the nova, three emulators out of four take a path (RetroArch, PPSSPP, Dolphin); ARMSX2 (PS2) only takes a `content://` address. So the app needs both forms at launch either way, and the address can be made from the path. For the app's own reading (games, `platforms.ini`, covers), paths are ordinary file reading and fast. ARMSX2 should open the address because I gave it that folder myself: confirmed from the app at step 9.
 
 ## The steps
 
@@ -76,7 +78,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 
 | # | Step | What I learn | Estimate | Actual |
 | --- | --- | --- | --- | --- |
-| [ ] 4 | Look by hand (no code): choose and install the emulators, and test how each one accepts "open this game" with `adb shell am start`. Then decision 5. | intents, activities, package names | 1–2 h | |
+| [x] 4 | Look by hand (no code): choose and install the emulators, and test how each one accepts "open this game" with `adb shell am start`. Then decision 5. | intents, activities, package names | 1–2 h | ~1.9 h |
 | [ ] 5 | Folder access, the way decision 5 says; asked once, remembered | Android's storage rules, permissions, `content://` addresses vs paths | 2–3 h | |
 | [ ] 6 | The scan: the real `platforms.ini` read from the phone (with step 2's code), and every file with a platform's extensions becomes a game | listing a folder, reading a file from the phone, error messages | 1–1.5 h | |
 | – 7 | Names from file names: **moved into step 2** (23 Dec) | | – | |
@@ -128,7 +130,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 - **Part b, done 24 Dec (~0.9 h):** `Platform.kt` has the `Platform` data class and `platformsFromText`, which cuts the text into sections and gives back the platforms plus a message for each section skipped (no `folder` or no `extensions`). `PlatformTest.kt` has three tests, all passing. The format it reads: [`from-the-laptop-hub.md`](from-the-laptop-hub.md#the-platforms-file-steps-2-and-6).
 - **Part c, done 24 Dec (~0.4 h):** `Library.kt` has three functions on a `List<Game>` that can be chained: `searchTitle` (capitals and outer spaces don't matter, an empty search keeps everything), `filterPlatform` (`null` = all platforms) and `sortedByTitle`. `Game` got a `platform`, empty until the scan fills it in (step 6). `LibraryTest.kt` has three tests, all passing: 11 in total for step 2.
 - To run the tests: the green arrow next to a test class (`GameTest`, `PlatformTest`, `LibraryTest`) in Android Studio, no phone needed. The button in the top bar runs whatever was selected last.
-- The launch line isn't known before step 4: until then the code only stores its text.
+- The code only stores the launch line's text; step 9 reads it.
 
 **Step 3, done 26 Dec (~1.1 h)**
 - `GameList.kt` has `GameRow` (one game: the title over the platform, tappable, coloured when selected) and `GameList` (a `LazyColumn` of rows, which remembers the selected game), each with a preview. `MainActivity` shows the list; the starter's `Greeting` is gone.
@@ -138,7 +140,13 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 - Checked on the nova 5T: nothing hidden by the system bars, scrolling, one highlight at a time, and the selection kept when its row scrolls off the screen and back.
 - **Watch out with Alt+Enter:** choose "Import", not "Add dependency". Two dependencies the app doesn't need (`androidx.compose.runtime` and a second `material3`, with versions of their own) got in with this step's commit and were removed the same evening. The Compose BOM already chooses those versions.
 
-**Step 4 decides decision 5 and step 9.**
+**Step 4, done 27 Dec (~1.9 h)**
+- Everything found is in [`emulators.md`](emulators.md): the emulators chosen, their launch lines, settings, save folders and smaller formats.
+- Chosen: Dolphin (GameCube, Wii), RetroArch (NES, SNES, GB, GBA, N64), PPSSPP (PSP), ARMSX2 (PS2). RVZ and CHD files on the phone, the ISOs stay on the laptop.
+- `adb` can reach every save folder looked at so far.
+- **Still to check, with the first game of each:** Wii (and its saves), SNES, GB, GBA, a real PSP game.
+
+**Step 4, the notes from before the tests**
 - Each emulator takes "open this game" differently: some open a plain file (a `VIEW` intent), some need their own activity name and an extra with the path, some may not support it at all. Each one is tested by hand before any code, as with the laptop library's step 1.
 - **Several laptop emulators have no Android version** (as far as I know: ares, mGBA, RMG, PCSX2, PrimeHack; to confirm). Candidates to test:
 
@@ -163,6 +171,8 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 - The launch line's format (written after step 4) keeps a place for "the ID written inside the file", next to "the file".
 
 **Step 9**
+- **PS2 on the nova needs `%u`,** the `content://` address made from the path. Test early that ARMSX2 opens it when the app sends it, not `adb`.
+- **On Android 11 and newer,** try ARMSX2 with a path in its `path` extra: on Android 10 it understood it, but wasn't allowed to read the file.
 - **Knowing when a game ends:** Android doesn't let an app watch another app's process. The app only sees that it's back in front, and that's enough without a timer: the library is simply there again.
 - Controls inside the games are set in each emulator, not in the hub.
 
@@ -197,7 +207,7 @@ An idea from 23 Dec 2026, to build after v1, once there are real saves on both s
 | PSP | PPSSPP | Easy if the phone uses PPSSPP too: same save folders |
 | GameCube, Wii | Dolphin, PrimeHack | Good with Dolphin on the phone: same formats |
 | GB, GBA, NES, SNES | mGBA, ares | Usually the same data, but the file name or extension changes between emulators |
-| N64 | RMG | Depends on the phone emulator: some store saves differently |
-| PS2 | PCSX2 | Depends on the emulator chosen in step 4 |
+| N64 | RMG | Needs a conversion: RetroArch packs all the N64's save types into one file |
+| PS2 | PCSX2 | Same memory card size in ARMSX2; one card holds every game's saves |
 
-**First thing to find out,** in step 4: whether `adb` can reach each emulator's save folder.
+**Found in step 4:** `adb` reaches Dolphin's GameCube, RetroArch's, PPSSPP's and ARMSX2's save folders on the nova. Where they are and which formats match: [`emulators.md`](emulators.md#where-the-saves-are).
