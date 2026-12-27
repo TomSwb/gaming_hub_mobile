@@ -17,8 +17,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             GamingHubMobileTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    GameList(
-                        games = sampleGames(),
+                    HubScreen(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
