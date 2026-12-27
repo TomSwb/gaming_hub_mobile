@@ -2,7 +2,7 @@
 
 An Android version of the hub for my emulation games only: the library and the launcher, in my wife's look, on a phone in a telescopic controller. Planned 19 Dec 2026 in the laptop hub's repo, moved here and completed on 23 Dec 2026. Back to the [README](../README.md).
 
-**Where I am:** milestone A done (26 Dec 2026): the app shows a scrolling A–Z list of made-up games on the nova 5T, with clean titles made by my own code, and a tap highlights a game. Step 4 done (27 Dec): an emulator chosen for every platform, each started from the laptop with `adb`, and decision 5 taken (real paths). Step 5 done (27 Dec): the app asks for access to the phone's files once and reads the Emulation folder, on Android 10 and on Android 11 and newer. Step 6 done (27 Dec), and milestone B with it: the app reads `platforms.ini` from the phone and lists the real games. Next: step 8, the grid and the covers.
+**Where I am:** milestone A done (26 Dec 2026): the app shows a scrolling A–Z list of made-up games on the nova 5T, with clean titles made by my own code, and a tap highlights a game. Step 4 done (27 Dec): an emulator chosen for every platform, each started from the laptop with `adb`, and decision 5 taken (real paths). Step 5 done (27 Dec): the app asks for access to the phone's files once and reads the Emulation folder, on Android 10 and on Android 11 and newer. Step 6 done (27 Dec), and milestone B with it: the app reads `platforms.ini` from the phone and lists the real games. Step 8 done (27 Dec): a list and a grid of the same games, each with its image, and a toggle between them. Next: step 9, starting a game in its emulator.
 
 ## What it is, and what it isn't
 
@@ -89,7 +89,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 
 | # | Step | What I learn | Estimate | Actual |
 | --- | --- | --- | --- | --- |
-| [ ] 8 | List + grid with a toggle, covers from a folder (`%i` pattern) | `LazyVerticalGrid`, loading images (probably the Coil library), keeping the selection | 3–4 h | |
+| [x] 8 | List + grid with a toggle, covers from a folder (`%i` pattern) | `LazyVerticalGrid`, loading images (the Coil library), keeping the selection | 3–4 h | ~2 h |
 | [ ] 9 | Launch: picking a game opens it in its emulator | building an intent per platform, handing over the file, errors when the emulator is missing | 3–6 h | |
 | [ ] 10 | Search box + platform filter on the screen (the logic is from step 2) | state hoisting, text fields | 1–1.5 h | |
 
@@ -195,10 +195,37 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 
 - **The scan runs in the background** (decided 27 Dec): a `LaunchedEffect` starts it and `withContext(Dispatchers.IO)` moves it off the main thread, so the screen never freezes. It runs when the app starts, when the access is given and on "Try again", then it's over: no timer, no polling.
 - **Errors are lines above the list** (decided 27 Dec), not a snackbar or a pop-up: they stay until the file is fixed.
-- **The phone's file is in this repo** (decided 27 Dec) as [`platforms.example.ini`](../platforms.example.ini), copied with `adb push`. Nine platforms; SNES, GB and GBA have no launch line yet, and there's no `cover` or `wide` before step 8.
+- **The phone's file is in this repo** (decided 27 Dec) as [`platforms.example.ini`](../platforms.example.ini), copied with `adb push`. Nine platforms; SNES, GB and GBA have no launch line yet. The `cover` and `wide` lines came with step 8.
 - `ScanTest.kt` has four tests, on a temporary folder made by JUnit: 15 in total.
 - Checked on the nova 5T: my four real games, `platforms.ini` renamed away and back, a misspelled key in one section. On the laptop's phone emulator (API 37): no file, no game, then one empty file with a made-up name.
 - **Watch out:** a test without its `assertEquals` always passes, and `Column(…) {}` closes the column at once, so what follows is drawn outside it. Both compile.
+
+**Step 8, done 27 Dec (~2 h for 3–4 h)**
+- **The images are found by the scan.** `Game` has two new paths, `cover` and `wide`. In `Scan.kt`, `imagePath` fills the platform's pattern with the ID, and `existingImage` drops a path when there's no such file. So a path in a `Game` always means a real file, and a new image shows up at the next scan.
+- **What each view shows** (decided 27 Dec, as in the laptop library):
+
+  | View | Image | Without it |
+  | --- | --- | --- |
+  | List | the wide image, 96 × 45 dp | the cover, then the controller |
+  | Grid | the cover, in a 2:3 slot | the controller |
+
+- **`GameImage.kt`** draws any of them with `AsyncImage`, whole in its slot (`ContentScale.Fit`). The controller is its `error` image: it covers a missing image and a broken file.
+- **Coil 3.4.0, not the newest** (decided 27 Dec). 3.4.0 brings Kotlin's 2.3.10 library, which Kotlin 2.2.10 can still read. Newer ones (3.7.0 in December) are built with Kotlin 2.4 or later, so they need a newer Kotlin in the project first. Android Studio will keep suggesting the update: refuse it until then. Only `coil-compose` is used, without Coil's network part, so the app still doesn't ask for internet access.
+- **The controller** is `res/drawable/remote_icon.xml`, made from `assets/branding/remote_icon.svg` with Android Studio's Vector Asset. The import took the SVG's size, 8400 dp: `width` and `height` were set to 48 dp by hand, and the viewport stays at 8400. Do the same if the icon is ever imported again.
+- **`GameGrid.kt`** has `GameTile` and `GameGrid`: as many columns as fit, each at least 110 dp wide.
+- **`ViewToggle.kt`** has the `LibraryView` enum (`LIST`, `GRID`) and the two joined buttons. `FoundScreen` holds the view and the selected game, and hands them to the list or the grid: neither owns the selection.
+- **What is remembered** (decided 27 Dec):
+
+  | | Phone turned | App closed |
+  | --- | --- | --- |
+  | View | kept (`rememberSaveable`) | kept (`Settings.kt`) |
+  | Selected game | kept (`rememberSaveable`) | nothing selected |
+
+- **`Settings.kt`** uses `SharedPreferences` (decided 27 Dec), for one word. Android's guide recommends `DataStore` today; it's worth it if the app ever has many settings.
+- **A view opens at the selected game,** so it's never out of sight after a switch.
+- Tests: two new ones in `ScanTest.kt`, 17 in total.
+- Checked on the nova 5T: the images, the controller, the toggle, the phone turned, the app closed and opened again. On the laptop's phone emulator, with 40 empty files (`Test Game 01` to `40`, left there for step 10): opening at the selected game, an empty image file (controller), a JPEG named `.png` (shown).
+- **Watch out:** after a new file in `res`, the preview can fail with `NoSuchFieldError … R$drawable`. The code is fine, the preview has an old copy: restart Android Studio.
 
 **Steps 5–9: what to test with**
 - On 23 Dec 2026 my dumps are GameCube, Wii and PS2 only, the consoles that are hit and miss on the nova 5T. The cartridges wait for the reader (about early January), the PSP games for a PSP.
@@ -210,6 +237,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 - The launch line's format (written after step 4) keeps a place for "the ID written inside the file", next to "the file".
 
 **Step 9**
+- **The tap** arrives in `FoundScreen`, as `onSelect`, from both views: one place to change.
 - **PS2 on the nova needs `%u`,** the `content://` address made from the path. Test early that ARMSX2 opens it when the app sends it, not `adb`.
 - **On Android 11 and newer,** try ARMSX2 with a path in its `path` extra: on Android 10 it understood it, but wasn't allowed to read the file.
 - **Knowing when a game ends:** Android doesn't let an app watch another app's process. The app only sees that it's back in front, and that's enough without a timer: the library is simply there again.

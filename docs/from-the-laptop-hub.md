@@ -81,10 +81,25 @@ launch=-n org.example.emulator/.GameActivity -a android.intent.action.VIEW --es 
 
 ## Covers (step 8)
 
-- `%i` in the pattern is replaced by the game's ID. No ID or no file: my wife's controller is shown instead.
-- Covers are shown whole inside their slot, never stretched or cropped.
+Done 27 Dec 2026. Two images per game, both named after its ID:
+
+| Key | Pattern in `platforms.ini` | Used in |
+| --- | --- | --- |
+| `cover` | `covers/<platform>/%i.png`, with the folder names of `roms/` (PS2: `.jpg`) | the grid |
+| `wide` | `covers/wide/%i.jpg`, one folder for every platform | the list |
+
+- `%i` in the pattern is replaced by the game's ID. No wide image: the list shows the cover. No image at all, no ID, or a broken file: my wife's controller is shown instead.
+- Images are shown whole inside their slot, never stretched or cropped.
 - The format comes from the file's content, not its name (some `.jpg` files are PNGs).
-- **To do before step 8:** on the laptop the GameCube, Wii and PS2 covers sit in Dolphin's, PrimeHack's and PCSX2's own folders, not in `~/Emulation`. For the phone they get copied into `covers/<platform>/`.
+- An empty file called `.nomedia` in `covers/` keeps the images out of the phone's gallery.
+
+**Where they come from.** On the laptop, the GameCube and Wii covers sit in Dolphin's and PrimeHack's own folders, together (IDs starting with `G` are GameCube, `R` or `S` Wii), and the PS2 covers in PCSX2's. The wide images are in `~/Emulation/covers/wide`. They're copied to the phone with `adb push`. A game that has another ID on the phone than on the laptop needs a copy of its images under that ID.
+
+**After adding games,** this lists the covers that have no wide image (it only reads):
+
+```sh
+adb -d shell 'cd /sdcard/Emulation/covers && for f in gc/* wii/* ps2/* n64/*; do id=$(basename "${f%.*}"); [ -f "wide/$id.jpg" ] || echo "no wide image: $f"; done; echo checked'
+```
 
 ## The look (step 11)
 
