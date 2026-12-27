@@ -50,7 +50,7 @@ fun HubScreen(modifier: Modifier = Modifier) {
                     openSettings.launch(accessSettingsIntent(context))
                 } else {
                     askAccess.launch(
-                    Manifest.permission.READ_EXTERNAL_STORAGE
+                        Manifest.permission.READ_EXTERNAL_STORAGE
                     )
                 }
             },

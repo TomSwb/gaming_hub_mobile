@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.Environment
 import android.provider.Settings
 import java.io.File
+import java.io.IOException
 
 fun hasFolderAccess(context: Context): Boolean {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -23,7 +24,18 @@ fun emulationFolder(): File {
 }
 
 fun fileNamesIn(folder: File): List<String>? {
-    return folder.list()?.sorted()
+    return folder.listFiles()
+        ?.filter { it.isFile }
+        ?.map { it.name }
+        ?.sorted()
+}
+
+fun textIn(file: File): String? {
+    try {
+        return file.readText()
+    } catch (error: IOException) {
+        return null
+    }
 }
 
 fun accessSettingsIntent(context: Context): Intent {
