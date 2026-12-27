@@ -99,8 +99,8 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 
 | # | Step | What I learn | Estimate | Actual |
 | --- | --- | --- | --- | --- |
-| [ ] 11 | Controller navigation: the whole app usable with a pad (D-pad moves, A opens, B goes back) | focus in Compose, key events | 2–3 h | |
-| [ ] 12 | The look: my wife's five colours as the app's theme, the app icon | Material theme, resources, adaptive icons | 2–3 h | |
+| [ ] 11 | The look: my wife's five colours as the app's theme, the app icon | Material theme, resources, adaptive icons | 2–3 h | |
+| [ ] 12 | Controller navigation: the whole app usable with a pad (D-pad moves, A opens, B goes back) | focus in Compose, key events | 2–3 h | |
 | [ ] 13 | Wrap-up: release version on the phone, check that nothing runs in the background while playing, README | build types, signing my own app | 1–2 h | |
 
 ### Milestone E: Steam games, after v1 (steps 14–16, about 2–4 h)
@@ -215,7 +215,8 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 - **Knowing when a game ends:** Android doesn't let an app watch another app's process. The app only sees that it's back in front, and that's enough without a timer: the library is simply there again.
 - Controls inside the games are set in each emulator, not in the hub.
 
-**Step 11**
+**Step 12** (swapped with the look on 27 Dec, so the look can be done before I have the phone controller)
+- The look (step 11) should already include how the selected game stands out: the controller's focus will use it.
 - The GameSir X5s isn't bought. The plan is to test with my wired Night Blossom pad through a USB-C adapter; whether the nova 5T accepts it is checked first.
 
 **Step 13**

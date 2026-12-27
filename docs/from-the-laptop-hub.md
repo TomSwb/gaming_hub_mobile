@@ -86,7 +86,7 @@ launch=-n org.example.emulator/.GameActivity -a android.intent.action.VIEW --es 
 - The format comes from the file's content, not its name (some `.jpg` files are PNGs).
 - **To do before step 8:** on the laptop the GameCube, Wii and PS2 covers sit in Dolphin's, PrimeHack's and PCSX2's own folders, not in `~/Emulation`. For the phone they get copied into `covers/<platform>/`.
 
-## The look (step 12)
+## The look (step 11)
 
 | Name | Hex | Role |
 | --- | --- | --- |
