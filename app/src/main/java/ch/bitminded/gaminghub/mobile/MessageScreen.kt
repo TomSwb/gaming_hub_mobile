@@ -34,7 +34,7 @@ fun MessageScreen(
 private fun MessageScreenPreview() {
     GamingHubMobileTheme {
         MessageScreen(
-            message = "Gaming Hub needs access to your files to find your games",
+            message = "Gaming Hub needs access to your files to find your games.",
             button = "Allow access",
             onClick = {}
         )
