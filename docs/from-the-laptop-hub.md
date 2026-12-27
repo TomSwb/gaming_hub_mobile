@@ -37,7 +37,7 @@ wide=~/Emulation/covers/wide/%i.jpg
 
 | Key | On Android |
 | --- | --- |
-| `folder`, `cover`, `wide` | Same idea, but there's no `~`: paths start from the Emulation folder (`roms/gba`) |
+| `folder`, `cover`, `wide` | Same idea, but there's no `~`: paths start from the Emulation folder (`roms/gba`), which `emulationFolder` in `FolderAccess.kt` gives (step 5) |
 | `extensions` | Unchanged, separated by `;` |
 | `command` | Replaced by `launch`, a launch line for an intent, see [below](#the-launch-line-step-9) |
 | `icon` | Probably not needed: Android can give an installed app's icon |

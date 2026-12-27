@@ -2,7 +2,7 @@
 
 An Android version of the hub for my emulation games only: the library and the launcher, in my wife's look, on a phone in a telescopic controller. Planned 19 Dec 2026 in the laptop hub's repo, moved here and completed on 23 Dec 2026. Back to the [README](../README.md).
 
-**Where I am:** milestone A done (26 Dec 2026): the app shows a scrolling A–Z list of made-up games on the nova 5T, with clean titles made by my own code, and a tap highlights a game. Step 4 done (27 Dec): an emulator chosen for every platform, each started from the laptop with `adb`, and decision 5 taken (real paths). Next: step 5, folder access.
+**Where I am:** milestone A done (26 Dec 2026): the app shows a scrolling A–Z list of made-up games on the nova 5T, with clean titles made by my own code, and a tap highlights a game. Step 4 done (27 Dec): an emulator chosen for every platform, each started from the laptop with `adb`, and decision 5 taken (real paths). Step 5 done (27 Dec): the app asks for access to the phone's files once and reads the Emulation folder, on Android 10 and on Android 11 and newer. Next: step 6, the scan.
 
 ## What it is, and what it isn't
 
@@ -79,7 +79,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 | # | Step | What I learn | Estimate | Actual |
 | --- | --- | --- | --- | --- |
 | [x] 4 | Look by hand (no code): choose and install the emulators, and test how each one accepts "open this game" with `adb shell am start`. Then decision 5. | intents, activities, package names | 1–2 h | ~1.9 h |
-| [ ] 5 | Folder access, the way decision 5 says; asked once, remembered | Android's storage rules, permissions, `content://` addresses vs paths | 2–3 h | |
+| [x] 5 | Folder access, the way decision 5 says; asked once, remembered | Android's storage rules, permissions, `content://` addresses vs paths | 2–3 h | ~1.3 h |
 | [ ] 6 | The scan: the real `platforms.ini` read from the phone (with step 2's code), and every file with a platform's extensions becomes a game | listing a folder, reading a file from the phone, error messages | 1–1.5 h | |
 | – 7 | Names from file names: **moved into step 2** (23 Dec) | | – | |
 
@@ -160,6 +160,28 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 
 - **Saves count in the choice of emulator** (added 23 Dec), for the later [sync with the laptop](#later-saves-synced-with-the-laptop). For each emulator: where it keeps its in-game saves, whether `adb` can read **and** write that folder (Android protects some app folders), and whether its save format matches the laptop emulator's.
 - Known traps, from the notes of the ES-DE frontend, to check on my own phone: handing over the file through a temporary address was reported broken in Dolphin on Android 13 and later, and unreliable in M64Plus FZ. Its published launch rules, and Daijisho's, are good references for the exact commands.
+
+**Step 5, done 27 Dec (~1.3 h)**
+- `FolderAccess.kt` has the Android side: `hasFolderAccess` (may the app read the files?), `emulationFolder` (where the folder is), `fileNamesIn` (the names in a folder, A–Z, or `null` if it can't be read) and `accessSettingsIntent` (the settings page to open).
+- `HubScreen.kt` picks what to show; `MainActivity` now only calls it. `MessageScreen.kt` is one message with one button, used by the first three cases:
+
+  | Case | Shows | Button |
+  | --- | --- | --- |
+  | No access yet | why access is needed | Allow access: the pop-up on Android 10, the settings page on Android 11 and newer |
+  | Refused (Android 10) | what to turn on in the settings | Open settings |
+  | Access, but no `Emulation` folder | where to copy it | Try again |
+  | Access and folder | the list (still the made-up games, until step 6) | |
+
+- **Two permissions in the manifest:** `READ_EXTERNAL_STORAGE` up to Android 10, with `requestLegacyExternalStorage`, and `MANAGE_EXTERNAL_STORAGE` for Android 11 and newer. The second one also allows writing (there's no read-only version), but the app only reads.
+- **The app saves nothing about the access.** Android remembers the permission, and the app asks for it again at each start.
+- **After any refusal, the button opens the settings** (decided 27 Dec). Android stops showing the pop-up after repeated refusals, and the "Allow access" button would then do nothing. The other idea, asking Android whether the pop-up is still allowed, gives up to one more pop-up but is easier to get wrong.
+- **The app looks again when its own settings button brings you back** (decided 27 Dec). A change made in the settings any other way is seen at the next start.
+- Checked on the nova 5T (Android 10): pop-up accepted, next start straight to the list, refused until the pop-up stopped coming, allowed from the settings, folder renamed away and back. On the laptop's phone emulator (API 37): the settings switch, no folder, then an empty `Emulation` folder.
+- **To do again on the future phone:** the Android 11+ case, so far only tried on the emulator.
+
+**Step 6, to pick up from step 5**
+- `HubScreen` only checks that `Emulation` can be read. The scan replaces that check, which is written four times, and `sampleGames()`.
+- `fileNamesIn` works for any folder, so also for `roms/nes` and the others.
 
 **Steps 5–9: what to test with**
 - On 23 Dec 2026 my dumps are GameCube, Wii and PS2 only, the consoles that are hit and miss on the nova 5T. The cartridges wait for the reader (about early January), the PSP games for a PSP.
