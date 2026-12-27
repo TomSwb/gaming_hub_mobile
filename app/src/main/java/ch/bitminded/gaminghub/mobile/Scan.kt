@@ -11,11 +11,18 @@ sealed interface ScanResult {
     ) : ScanResult
 }
 
-fun coverPath(platform: Platform, id: String?): String? {
+fun imagePath(pattern: String?, id: String?): String? {
     if (id == null) {
         return null
     }
-    return platform.cover?.replace("%i", id)
+    return pattern?.replace("%i", id)
+}
+
+fun existingImage(folder: File, path: String?): String? {
+    if (path == null || !File(folder, path).isFile) {
+        return null
+    }
+    return path
 }
 
 fun gamesFromFileNames(platform: Platform, fileNames: List<String>): List<Game> {
@@ -28,7 +35,8 @@ fun gamesFromFileNames(platform: Platform, fileNames: List<String>): List<Game> 
         val game = gameFromFileName(it)
         game.copy(
             platform = platform.name,
-            cover = coverPath(platform, game.id),
+            cover = imagePath(platform.cover, game.id),
+            wide = imagePath(platform.wide, game.id)
         )
     }
 }
@@ -47,5 +55,13 @@ fun scanGames(folder: File): ScanResult {
             ?: emptyList()
         games.addAll(gamesFromFileNames(platform, fileNames))
     }
-    return ScanResult.Found(games.sortedByTitle(), result.errors)
+
+    val checked = games.map {
+        it.copy(
+            cover = existingImage(folder, it.cover),
+            wide = existingImage(folder, it.wide),
+        )
+    }
+
+    return ScanResult.Found(checked.sortedByTitle(), result.errors)
 }

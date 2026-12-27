@@ -70,15 +70,40 @@ class ScanTest {
         val platform = Platform(
             "NES", "roms/nes",
             listOf("nes"), "covers/nes/%i.png",
-            null, null
+            "covers/wide/%i.jpg", null
         )
         val fileNames = listOf(
             "Zebra Express (Europe) [TEST-4].nes",
             "Odd name.nes",
         )
-        val covers = gamesFromFileNames(platform, fileNames).map{ it.cover }
+        val games = gamesFromFileNames(platform, fileNames)
 
-        assertEquals(listOf("covers/nes/TEST-4.png", null), covers)
-        assertEquals(null, coverPath(platform.copy(cover = null), "TEST-4"))
+        assertEquals(listOf("covers/nes/TEST-4.png", null), games.map { it.cover })
+        assertEquals(listOf("covers/wide/TEST-4.jpg", null), games.map { it.wide })
+        assertEquals(null, imagePath(null, "TEST-4"))
+    }
+
+    @Test
+    fun missingImagesAreDropped() {
+        val text = """
+            [NES]
+            folder=roms/nes
+            extensions=nes
+            cover=covers/nes/%i.png
+            wide=covers/wide/%i.jpg
+        """.trimIndent()
+
+        folder.newFile("platforms.ini").writeText(text)
+        folder.newFolder("roms", "nes")
+        folder.newFolder("covers", "nes")
+        folder.newFile("roms/nes/Zebra Express (Europe) [TEST-4].nes")
+        folder.newFile("covers/nes/TEST-4.png")
+        val game = Game(
+            "Zebra Express", "Europe", "TEST-4",
+            "NES", "covers/nes/TEST-4.png", null,
+        )
+        val expected = ScanResult.Found(listOf(game), emptyList())
+
+        assertEquals(expected, scanGames(folder.root))
     }
 }
