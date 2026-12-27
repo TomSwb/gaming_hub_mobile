@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -62,7 +63,13 @@ fun GameList(
     onSelect: (Game) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    LazyColumn(modifier = modifier) {
+    val start = games.indexOf(selectedGame).coerceAtLeast(0)
+    val listState = rememberLazyListState(initialFirstVisibleItemIndex = start)
+
+    LazyColumn(
+        modifier = modifier,
+        state = listState
+    ) {
         items(games) { game ->
             GameRow(game = game, selected = game == selectedGame, onClick = { onSelect(game) })
         }

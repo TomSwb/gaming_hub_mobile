@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -58,9 +59,13 @@ fun GameGrid(
     onSelect: (Game) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val start = games.indexOf(selectedGame).coerceAtLeast(0)
+    val gridState = rememberLazyGridState(initialFirstVisibleItemIndex = start)
+
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = 110.dp),
         modifier = modifier,
+        state = gridState,
     ) {
         items(games) { game ->
             GameTile(
