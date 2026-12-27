@@ -13,10 +13,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -60,12 +56,15 @@ fun GameRow(game: Game, selected: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-fun GameList(games: List<Game>, modifier: Modifier = Modifier) {
-    var selectedGame by remember { mutableStateOf<Game?>(null) }
-
+fun GameList(
+    games: List<Game>,
+    selectedGame: Game?,
+    onSelect: (Game) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     LazyColumn(modifier = modifier) {
         items(games) { game ->
-            GameRow(game = game, selected = game == selectedGame, onClick = { selectedGame = game })
+            GameRow(game = game, selected = game == selectedGame, onClick = { onSelect(game) })
         }
     }
 }
@@ -82,6 +81,10 @@ private fun GameRowPreview() {
 @Composable
 private fun GameListPreview() {
     GamingHubMobileTheme {
-        GameList(sampleGames())
+        GameList(
+            games = sampleGames(),
+            selectedGame = null,
+            onSelect = {},
+        )
     }
 }

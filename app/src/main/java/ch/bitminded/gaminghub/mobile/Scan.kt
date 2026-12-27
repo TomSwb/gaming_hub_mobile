@@ -40,7 +40,6 @@ fun gamesFromFileNames(platform: Platform, fileNames: List<String>): List<Game> 
         )
     }
 }
-
 fun scanGames(folder: File): ScanResult {
     if (fileNamesIn(folder) == null) {
         return ScanResult.NoFolder
@@ -65,3 +64,4 @@ fun scanGames(folder: File): ScanResult {
 
     return ScanResult.Found(checked.sortedByTitle(), result.errors)
 }
+
