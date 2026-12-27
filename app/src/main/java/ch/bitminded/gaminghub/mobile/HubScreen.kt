@@ -1,5 +1,7 @@
 package ch.bitminded.gaminghub.mobile
 
+import android.Manifest
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
@@ -9,7 +11,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import android.Manifest
 
 @Composable
 fun HubScreen(modifier: Modifier = Modifier) {
@@ -29,7 +30,7 @@ fun HubScreen(modifier: Modifier = Modifier) {
     val openSettings = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) {
-       hasAccess = hasFolderAccess(context)
+        hasAccess = hasFolderAccess(context)
         folderFound = fileNamesIn(emulationFolder()) != null
     }
 
@@ -45,9 +46,13 @@ fun HubScreen(modifier: Modifier = Modifier) {
             message = "Gaming Hub needs access to your files to find your games",
             button = "Allow access",
             onClick = {
-                askAccess.launch(
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    openSettings.launch(accessSettingsIntent(context))
+                } else {
+                    askAccess.launch(
                     Manifest.permission.READ_EXTERNAL_STORAGE
-                )
+                    )
+                }
             },
             modifier = modifier,
         )
