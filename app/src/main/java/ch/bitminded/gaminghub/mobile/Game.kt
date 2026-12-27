@@ -1,5 +1,7 @@
 package ch.bitminded.gaminghub.mobile
 
+import java.io.Serializable
+
 data class Game(
     val title: String,
     val region: String?,
@@ -7,7 +9,7 @@ data class Game(
     val platform: String = "",
     val cover: String? = null,
     val wide: String? = null,
-)
+) : Serializable
 
 private val NAME_PATTERN = Regex(
     """(.+) \(([^()]+)\) \[([^\[\]]+)]"""

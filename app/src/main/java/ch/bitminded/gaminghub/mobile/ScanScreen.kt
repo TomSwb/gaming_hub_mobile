@@ -8,8 +8,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ch.bitminded.gaminghub.mobile.ui.theme.GamingHubMobileTheme
@@ -42,8 +44,9 @@ fun ScanScreen(result: ScanResult?, onRetry: () -> Unit, modifier: Modifier = Mo
 
 @Composable
 fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier = Modifier) {
-    var selectedGame by remember { mutableStateOf<Game?>(null) }
-    var view by remember { mutableStateOf(LibraryView.LIST) }
+    val context = LocalContext.current
+    var selectedGame by rememberSaveable { mutableStateOf<Game?>(null) }
+    var view by rememberSaveable { mutableStateOf(savedView(context)) }
 
     Column(modifier = modifier) {
         for (error in found.errors) {
@@ -63,8 +66,11 @@ fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier
         } else {
             ViewToggle(
                 view = view,
-                onChange = { view = it },
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                onChange = {
+                    view = it
+                    saveView(context, it)
+                },
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
             when (view) {
                 LibraryView.LIST ->
@@ -73,6 +79,7 @@ fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier
                         selectedGame = selectedGame,
                         onSelect = { selectedGame = it },
                     )
+
                 LibraryView.GRID ->
                     GameGrid(
                         games = found.games,
