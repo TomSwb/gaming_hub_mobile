@@ -2,7 +2,7 @@
 
 An Android version of the hub for my emulation games only: the library and the launcher, in my wife's look, on a phone in a telescopic controller. Planned 19 Dec 2026 in the laptop hub's repo, moved here and completed on 23 Dec 2026. Back to the [README](../README.md).
 
-**Where I am:** milestone A done (26 Dec 2026): the app shows a scrolling A–Z list of made-up games on the nova 5T, with clean titles made by my own code, and a tap highlights a game. Step 4 done (27 Dec): an emulator chosen for every platform, each started from the laptop with `adb`, and decision 5 taken (real paths). Step 5 done (27 Dec): the app asks for access to the phone's files once and reads the Emulation folder, on Android 10 and on Android 11 and newer. Next: step 6, the scan.
+**Where I am:** milestone A done (26 Dec 2026): the app shows a scrolling A–Z list of made-up games on the nova 5T, with clean titles made by my own code, and a tap highlights a game. Step 4 done (27 Dec): an emulator chosen for every platform, each started from the laptop with `adb`, and decision 5 taken (real paths). Step 5 done (27 Dec): the app asks for access to the phone's files once and reads the Emulation folder, on Android 10 and on Android 11 and newer. Step 6 done (27 Dec), and milestone B with it: the app reads `platforms.ini` from the phone and lists the real games. Next: step 8, the grid and the covers.
 
 ## What it is, and what it isn't
 
@@ -80,7 +80,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 | --- | --- | --- | --- | --- |
 | [x] 4 | Look by hand (no code): choose and install the emulators, and test how each one accepts "open this game" with `adb shell am start`. Then decision 5. | intents, activities, package names | 1–2 h | ~1.9 h |
 | [x] 5 | Folder access, the way decision 5 says; asked once, remembered | Android's storage rules, permissions, `content://` addresses vs paths | 2–3 h | ~1.3 h |
-| [ ] 6 | The scan: the real `platforms.ini` read from the phone (with step 2's code), and every file with a platform's extensions becomes a game | listing a folder, reading a file from the phone, error messages | 1–1.5 h | |
+| [x] 6 | The scan: the real `platforms.ini` read from the phone (with step 2's code), and every file with a platform's extensions becomes a game | listing a folder, reading a file from the phone, error messages | 1–1.5 h | ~1.3 h |
 | – 7 | Names from file names: **moved into step 2** (23 Dec) | | – | |
 
 ### Milestone C: pick a game and play it (steps 8–10, 7–11.5 h)
@@ -135,7 +135,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 **Step 3, done 26 Dec (~1.1 h)**
 - `GameList.kt` has `GameRow` (one game: the title over the platform, tappable, coloured when selected) and `GameList` (a `LazyColumn` of rows, which remembers the selected game), each with a preview. `MainActivity` shows the list; the starter's `Greeting` is gone.
 - **The second line is the platform, not the region** (decided 26 Dec), as in the laptop library. The region is still read from the file name.
-- `SampleGames.kt` has 17 made-up file names with a platform each, turned into games by `gameFromFileName` and sorted. `MainActivity` uses it until the scan (step 6); after that, only the previews do.
+- `SampleGames.kt` has 17 made-up file names with a platform each, turned into games by `gameFromFileName` and sorted. Since the scan (step 6), only the previews use it.
 - The tap only selects for now. Step 9 changes what it does in `GameList`; the row just reports it.
 - Checked on the nova 5T: nothing hidden by the system bars, scrolling, one highlight at a time, and the selection kept when its row scrolls off the screen and back.
 - **Watch out with Alt+Enter:** choose "Import", not "Add dependency". Two dependencies the app doesn't need (`androidx.compose.runtime` and a second `material3`, with versions of their own) got in with this step's commit and were removed the same evening. The Compose BOM already chooses those versions.
@@ -170,7 +170,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
   | No access yet | why access is needed | Allow access: the pop-up on Android 10, the settings page on Android 11 and newer |
   | Refused (Android 10) | what to turn on in the settings | Open settings |
   | Access, but no `Emulation` folder | where to copy it | Try again |
-  | Access and folder | the list (still the made-up games, until step 6) | |
+  | Access and folder | what the scan found (step 6) | |
 
 - **Two permissions in the manifest:** `READ_EXTERNAL_STORAGE` up to Android 10, with `requestLegacyExternalStorage`, and `MANAGE_EXTERNAL_STORAGE` for Android 11 and newer. The second one also allows writing (there's no read-only version), but the app only reads.
 - **The app saves nothing about the access.** Android remembers the permission, and the app asks for it again at each start.
@@ -179,9 +179,26 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 - Checked on the nova 5T (Android 10): pop-up accepted, next start straight to the list, refused until the pop-up stopped coming, allowed from the settings, folder renamed away and back. On the laptop's phone emulator (API 37): the settings switch, no folder, then an empty `Emulation` folder.
 - **To do again on the future phone:** the Android 11+ case, so far only tried on the emulator.
 
-**Step 6, to pick up from step 5**
-- `HubScreen` only checks that `Emulation` can be read. The scan replaces that check, which is written four times, and `sampleGames()`.
-- `fileNamesIn` works for any folder, so also for `roms/nes` and the others.
+**Step 6, done 27 Dec (~1.3 h), and milestone B with it (~4.5 h for 4–6.5 h)**
+- `Scan.kt` has the scan: `scanGames` reads `platforms.ini`, lists each platform's folder and gives back a `ScanResult`; `gamesFromFileNames` keeps the names with a right extension and turns them into games.
+- **`ScanResult` is a sealed interface** (decided 27 Dec): `NoFolder`, `NoPlatformsFile`, or `Found` with the games and the error messages. Only real cases can exist, and the compiler checks that the screen handles each one. The other idea, one data class with flags, would have allowed "no folder, but 12 games".
+- `FolderAccess.kt`: `textIn` reads a file (`null` = can't be read), and `fileNamesIn` now leaves out subfolders.
+- `ScanScreen.kt` shows the result, and `HubScreen` keeps only the access:
+
+  | The scan found | Shows | Button |
+  | --- | --- | --- |
+  | no `Emulation` folder | where to copy it | Try again |
+  | no `platforms.ini`, or it can't be read | where to copy it | Try again |
+  | no game | where the games go | Try again |
+  | games | the list, A–Z | |
+  | a broken section | a red line above the list (or above "no game found") | |
+
+- **The scan runs in the background** (decided 27 Dec): a `LaunchedEffect` starts it and `withContext(Dispatchers.IO)` moves it off the main thread, so the screen never freezes. It runs when the app starts, when the access is given and on "Try again", then it's over: no timer, no polling.
+- **Errors are lines above the list** (decided 27 Dec), not a snackbar or a pop-up: they stay until the file is fixed.
+- **The phone's file is in this repo** (decided 27 Dec) as [`platforms.example.ini`](../platforms.example.ini), copied with `adb push`. Nine platforms; SNES, GB and GBA have no launch line yet, and there's no `cover` or `wide` before step 8.
+- `ScanTest.kt` has four tests, on a temporary folder made by JUnit: 15 in total.
+- Checked on the nova 5T: my four real games, `platforms.ini` renamed away and back, a misspelled key in one section. On the laptop's phone emulator (API 37): no file, no game, then one empty file with a made-up name.
+- **Watch out:** a test without its `assertEquals` always passes, and `Column(…) {}` closes the column at once, so what follows is drawn outside it. Both compile.
 
 **Steps 5–9: what to test with**
 - On 23 Dec 2026 my dumps are GameCube, Wii and PS2 only, the consoles that are hit and miss on the nova 5T. The cartridges wait for the reader (about early January), the PSP games for a PSP.

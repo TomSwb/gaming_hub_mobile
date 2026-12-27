@@ -20,7 +20,7 @@ Which emulator runs each platform, and exactly how it takes "open this game". Te
 
 ## The launch lines
 
-Format: [`from-the-laptop-hub.md`](from-the-laptop-hub.md#the-launch-line-step-9). `%f` is the game's path, `%u` its `content://` address.
+Format: [`from-the-laptop-hub.md`](from-the-laptop-hub.md#the-launch-line-step-9). The ones known so far are in [`platforms.example.ini`](../platforms.example.ini); SNES, GB and GBA get theirs once their core names are checked. `%f` is the game's path, `%u` its `content://` address.
 
 ```ini
 # GameCube, Wii

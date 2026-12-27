@@ -46,7 +46,13 @@ Behaviour to keep: only the files directly in `folder` count (no subfolders); a 
 
 The reader is `platformsFromText` in `Platform.kt` (step 2, part b, done 24 Dec 2026). Lines starting with `#` are comments, spaces around `=` are fine, and extensions can have spaces or capitals (`iso; CSO`).
 
-So that the phone and the laptop can each have their own file, the phone's is not a copy of the laptop's `platforms.ini`.
+The scan (step 6, done 27 Dec 2026) applies them: `scanGames` in `Scan.kt`. A message is shown as a red line above the games.
+
+So that the phone and the laptop can each have their own file, the phone's is not a copy of the laptop's `platforms.ini`. It's [`platforms.example.ini`](../platforms.example.ini) in this repo, copied to the phone as `Emulation/platforms.ini`:
+
+```sh
+adb push platforms.example.ini /sdcard/Emulation/platforms.ini
+```
 
 ## The launch line (step 9)
 

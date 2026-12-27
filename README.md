@@ -8,7 +8,7 @@ The Android version of my [Gaming Hub](https://github.com/TomSwb/gaming_hub), fo
 
 It is also a learning project: Kotlin, Jetpack Compose and Android, all new to me.
 
-> 🚧 **In progress: the first of four milestones is done, an emulator is chosen for every platform, and the app can read the phone's game folder** (27 Dec 2026). It asks for access once and says what's missing if it's refused or if the folder isn't there. For now it shows a scrolling A–Z list of made-up games on my phone, with clean titles made from file names, and a tap highlights a game. The logic for the platforms file, search and filter is written and tested, but not on the screen yet. Next: the real games from that folder (step 6). Plan and progress: [`docs/plan.md`](docs/plan.md).
+> 🚧 **In progress: two of four milestones are done, and the app lists the real games on my phone** (27 Dec 2026). It asks for access once, reads the platforms file, and shows every game it finds in one A–Z list, with a clean title and its platform. When something is missing (the access, the folder, the platforms file, the games), it says what. A tap only highlights a game for now. The logic for search and filter is written and tested, but not on the screen yet. Next: the grid and the covers (step 8). Plan and progress: [`docs/plan.md`](docs/plan.md).
 
 #### Brief overview:
 
@@ -24,14 +24,17 @@ Not in v1: session timer and breaks, live stats, sound and power sections, which
 
 ## Instructions
 
-For now, the app shows a list of made-up games, once it can read the game folder. To build and run it:
+For now, the app shows the games it finds, but doesn't start them yet. To build and run it:
 
 1. Install [Android Studio](https://developer.android.com/studio), open this folder in it, and wait for the Gradle sync.
 2. On the phone, turn on [USB debugging](https://developer.android.com/studio/debug/dev-options), plug it in and approve the computer.
 3. Pick the phone in the top bar and click **Run**.
-4. On the phone, make a folder called `Emulation` in the internal storage. It can be empty for now.
-5. In the app, tap **Allow access**: Android 10 shows a pop-up, Android 11 and newer opens a settings page with a switch. It's asked once.
+4. On the phone, make a folder called `Emulation` in the internal storage, with the games inside: `roms/nes`, `roms/ps2`, and so on.
+5. Copy [`platforms.example.ini`](platforms.example.ini) into it under the name `platforms.ini`. It says which folder and which file types belong to each platform. From the root of this repo: `adb push platforms.example.ini /sdcard/Emulation/platforms.ini`
+6. In the app, tap **Allow access**: Android 10 shows a pop-up, Android 11 and newer opens a settings page with a switch. It's asked once.
 
+- **File names:** `Title (Region) [ID].ext`. Another name works too, and is shown whole.
+- **New games or a changed `platforms.ini`:** the app looks when it starts, so close it completely and open it again.
 - **Runs on:** Android 10 (API 29) and newer.
 - **Access:** the app needs to read the phone's shared files to find the games. It only reads, and never writes there.
 - **Written in:** Kotlin and Jetpack Compose.
@@ -59,6 +62,7 @@ More: [Poco F8 Pro review with emulators](https://gbatemp.net/review/poco-f8-pro
 | --- | --- |
 | [`docs/emulators.md`](docs/emulators.md) | The emulator for each platform, how each one opens a game, its settings and its saves |
 | [`docs/plan.md`](docs/plan.md) | What v1 is, the open decisions, the steps to v1 in four milestones, then Steam, estimates and progress |
+| [`platforms.example.ini`](platforms.example.ini) | The platforms file to copy to the phone: folders, file types and launch lines |
 | [`docs/from-the-laptop-hub.md`](docs/from-the-laptop-hub.md) | The rules this app copies from the laptop hub: file names, platforms file, covers, colours, and what has to differ on Android |
 
 ## Credits
