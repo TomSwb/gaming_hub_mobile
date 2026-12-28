@@ -16,3 +16,9 @@ fun List<Game>.filterPlatform(platform: String?): List<Game> {
 fun List<Game>.sortedByTitle(): List<Game> {
     return sortedBy { it.title.lowercase() }
 }
+
+fun List<Game>.platformNames(): List<String> {
+    return map { it.platform }
+        .distinct()
+        .sortedBy { it.lowercase() }
+}

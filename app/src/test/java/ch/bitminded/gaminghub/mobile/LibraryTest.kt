@@ -39,4 +39,13 @@ class LibraryTest {
         assertEquals(listOf("captain Dot", "Moon Quest", "Sky Racers", "Star Garden 2"), titles)
         assertEquals(listOf("Sky Racers"), pspTitles)
     }
+
+    @Test
+    fun platformNamesAreSortedOnce() {
+        val mixed = listOf("NES", "GB", "GameCube")
+            .map { Game("Odd name", null, null, it)}
+
+        assertEquals(listOf("GBA", "PSP", "Wii"), games.platformNames())
+        assertEquals(listOf("GameCube", "GB", "NES"), mixed.platformNames())
+    }
 }

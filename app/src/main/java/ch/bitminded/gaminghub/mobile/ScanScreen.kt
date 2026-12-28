@@ -1,7 +1,11 @@
 package ch.bitminded.gaminghub.mobile
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -10,6 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
@@ -48,6 +53,8 @@ fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier
     var selectedGame by rememberSaveable { mutableStateOf<Game?>(null) }
     var view by rememberSaveable { mutableStateOf(savedView(context)) }
     var message by remember { mutableStateOf<String?>(null) }
+    val searchState = rememberTextFieldState()
+    var selectedPlatform by rememberSaveable { mutableStateOf<String?>(null) }
     val onTap: (Game) -> Unit = { game ->
         if (game == selectedGame) {
             val platform = found.platforms.find {
@@ -59,6 +66,9 @@ fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier
             message = null
         }
     }
+    val shownGames = found.games
+        .filterPlatform(selectedPlatform)
+        .searchTitle(searchState.text.toString())
 
     Column(modifier = modifier) {
         for (error in found.errors) {
@@ -73,25 +83,40 @@ fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier
                 onClick = onRetry,
             )
         } else {
-            ViewToggle(
-                view = view,
-                onChange = {
-                    view = it
-                    saveView(context, it)
-                },
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            SearchBox(
+                state = searchState,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
             )
+            Row(
+                modifier = modifier,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                ViewToggle(
+                    view = view,
+                    onChange = {
+                        view = it
+                        saveView(context, it)
+                    },
+                )
+                PlatformFilter(
+                    platforms = found.games.platformNames(),
+                    selected = selectedPlatform,
+                    onChange = { selectedPlatform = it }
+                )
+            }
             when (view) {
                 LibraryView.LIST ->
                     GameList(
-                        games = found.games,
+                        games = shownGames,
                         selectedGame = selectedGame,
                         onSelect = onTap,
                     )
 
                 LibraryView.GRID ->
                     GameGrid(
-                        games = found.games,
+                        games = shownGames,
                         selectedGame = selectedGame,
                         onSelect = onTap,
                     )
