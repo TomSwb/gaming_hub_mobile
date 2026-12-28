@@ -17,6 +17,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ch.bitminded.gaminghub.mobile.ui.theme.GamingHubMobileTheme
@@ -55,6 +56,8 @@ fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier
     var message by remember { mutableStateOf<String?>(null) }
     val searchState = rememberTextFieldState()
     var selectedPlatform by rememberSaveable { mutableStateOf<String?>(null) }
+    val isWide = LocalWindowInfo.current.containerDpSize.width >= 600.dp
+
     val onTap: (Game) -> Unit = { game ->
         if (game == selectedGame) {
             val platform = found.platforms.find {
@@ -66,6 +69,7 @@ fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier
             message = null
         }
     }
+
     val shownGames = found.games
         .filterPlatform(selectedPlatform)
         .searchTitle(searchState.text.toString())
@@ -83,12 +87,14 @@ fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier
                 onClick = onRetry,
             )
         } else {
-            SearchBox(
-                state = searchState,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
-            )
+            if (!isWide) {
+                SearchBox(
+                    state = searchState,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                )
+            }
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -96,6 +102,14 @@ fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                if (isWide) {
+                    SearchBox(
+                        state = searchState,
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(vertical = 4.dp)
+                    )
+                }
                 ViewToggle(
                     view = view,
                     onChange = {

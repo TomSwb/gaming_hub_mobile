@@ -47,7 +47,9 @@ fun GameTile(game: Game, selected: Boolean, onClick: () -> Unit) {
             overflow = TextOverflow.Ellipsis,
         )
         Text(
-            text = game.platform
+            text = game.platform,
+            color = MaterialTheme.colorScheme.primary,
+            style = MaterialTheme.typography.bodyMedium,
         )
     }
 }

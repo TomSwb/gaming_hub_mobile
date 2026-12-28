@@ -8,9 +8,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,7 +51,9 @@ fun GameRow(game: Game, selected: Boolean, onClick: () -> Unit) {
                 text = game.title
             )
             Text(
-                text = game.platform
+                text = game.platform,
+                color = MaterialTheme.colorScheme.primary,
+                style = MaterialTheme.typography.bodyMedium,
             )
         }
     }
@@ -64,9 +67,10 @@ fun GameList(
     modifier: Modifier = Modifier,
 ) {
     val start = games.indexOf(selectedGame).coerceAtLeast(0)
-    val listState = rememberLazyListState(initialFirstVisibleItemIndex = start)
+    val listState = rememberLazyGridState(initialFirstVisibleItemIndex = start)
 
-    LazyColumn(
+    LazyVerticalGrid(
+        columns = GridCells.Adaptive(minSize = 320.dp),
         modifier = modifier,
         state = listState
     ) {
