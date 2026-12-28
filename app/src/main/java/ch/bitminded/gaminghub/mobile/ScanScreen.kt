@@ -90,8 +90,11 @@ fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier
                     .padding(horizontal = 16.dp, vertical = 8.dp)
             )
             Row(
-                modifier = modifier,
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 ViewToggle(
                     view = view,
@@ -104,6 +107,12 @@ fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier
                     platforms = found.games.platformNames(),
                     selected = selectedPlatform,
                     onChange = { selectedPlatform = it }
+                )
+            }
+            if (shownGames.isEmpty() && selectedPlatform != null) {
+                Text(
+                    text = "No game matches \"${searchState.text}\" on $selectedPlatform.",
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
                 )
             }
             when (view) {

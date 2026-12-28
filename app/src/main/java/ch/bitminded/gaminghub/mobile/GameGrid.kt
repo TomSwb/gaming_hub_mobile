@@ -42,7 +42,7 @@ fun GameTile(game: Game, selected: Boolean, onClick: () -> Unit) {
         )
         Text(
             text = game.title,
-            minLines = 2,
+            minLines = 1,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
