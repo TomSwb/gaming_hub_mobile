@@ -1,6 +1,6 @@
 # The emulators
 
-Which emulator runs each platform, and exactly how it takes "open this game". Tested by hand on the nova 5T (Android 10) with `adb shell am start` on 27 Dec 2026 (step 4). Names of games are made up. Back to the [README](../README.md).
+Which emulator runs each platform, and exactly how it takes "open this game". Tested on the nova 5T (Android 10): by hand with `adb shell am start` on 27 Dec 2026 (step 4), then from the app on 28 Dec (step 9). Names of games are made up. Back to the [README](../README.md).
 
 ## Chosen
 
@@ -14,7 +14,7 @@ Which emulator runs each platform, and exactly how it takes "open this game". Te
 | PSP | PPSSPP (free version) | Google Play | yes | not tested | |
 | PS2 | ARMSX2 3.1, the `legacy … sdk26` APK | its [GitHub releases](https://github.com/ARMSX2/ARMSX2/releases) | **no on Android 10** | yes, for an allowed folder | CHD |
 
-- **Not tested yet:** a Wii game, SNES, GB and GBA (no dumps before the cartridge reader), a real PSP game. They get checked with the first game of each.
+- **Not tested yet:** SNES, GB and GBA (no dumps before the cartridge reader). They get checked with the first game of each. Wii and PSP games start since 28 Dec.
 - **RetroArch and `content://`:** it had no access to the folder through the picker, so this isn't proof that it can never work. The path does.
 - **ARMSX2 and paths:** it only asks for "all files access", which starts with Android 11. On the nova the path gives "permission denied"; on the future phone it may work, to test again.
 
@@ -39,6 +39,19 @@ launch=-n org.ppsspp.ppsspp/.PpssppActivity --es org.ppsspp.ppsspp.Shortcuts %f
 # PS2
 launch=-n com.armsx2/.MainActivity -a android.intent.action.VIEW -d %u
 ```
+
+## Starting a second game
+
+What happens when a game is started from the hub while another one is still open in the same emulator (28 Dec 2026, nova 5T):
+
+| Emulator | The second game |
+| --- | --- |
+| RetroArch, PPSSPP, ARMSX2 | replaces the first one |
+| Dolphin | doesn't start: **the first game comes back** |
+
+- **With Dolphin, quit a game before starting another:** Back → Exit in the game. That leads straight back to the hub, and the next game starts normally.
+- **Save in the game first,** with every emulator: a replaced game is closed without asking.
+- **Tried and dropped for Dolphin:** `--activity-clear-task`, which closes the emulator's screens before starting the new game. Dolphin went to its own menu and crashed. The hub doesn't know that option, so a line with it "can't be read".
 
 ## Testing a line by hand
 

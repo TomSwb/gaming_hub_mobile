@@ -56,7 +56,7 @@ adb push platforms.example.ini /sdcard/Emulation/platforms.ini
 
 ## The launch line (step 9)
 
-Decided 27 Dec 2026, after trying every emulator by hand: **the same words as `adb shell am start`**, so a line can be tested from the laptop before it goes into the file. The real lines are in [`emulators.md`](emulators.md#the-launch-lines).
+Decided 27 Dec 2026, after trying every emulator by hand, and used by the app since 28 Dec: **the same words as `adb shell am start`**, so a line can be tested from the laptop before it goes into the file. The real lines are in [`emulators.md`](emulators.md#the-launch-lines).
 
 ```ini
 launch=-n org.example.emulator/.GameActivity -a android.intent.action.VIEW --es file %f
@@ -72,10 +72,12 @@ launch=-n org.example.emulator/.GameActivity -a android.intent.action.VIEW --es 
 | Placeholder | Becomes |
 | --- | --- |
 | `%f` | the game's full path, as on the laptop |
-| `%u` | the game's `content://` address, made from the path (ARMSX2) |
+| `%u` | the game's `content://` address, made from the path (ARMSX2). It only works if the emulator was given the platform's `folder` in its own folder picker |
 | `%t` | reserved for Steam (step 15): the text inside the file |
 
 - **Split at the spaces first, fill in the placeholders after.** A game name with spaces then stays in one piece, and the line needs no quotes.
+- **Any other word makes the line unreadable,** and the app says so instead of guessing. The reader is `launchLineFromText` in `Launch.kt`.
+- Placeholders work in `-d` and in the extras' values.
 - A number as an extra (`--ei`) can be added for Steam if it needs one.
 - The other idea, one key per part (`package=`, `activity=`, …), was dropped: up to six lines per platform.
 
