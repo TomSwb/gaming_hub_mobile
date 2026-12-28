@@ -120,4 +120,6 @@ adb -d shell 'cd /sdcard/Emulation/covers && for f in gc/* wii/* ps2/* n64/*; do
 
 ## Not carried over
 
+**The search and the filter aren't remembered** after closing the app (decided 28 Dec 2026, step 10). The laptop hub remembers both. Here the app always opens with every game.
+
 The session loop, the three states (Ready / Plug in / Not installed) and live drives, `library.ini`, adding and editing games, Hide, and grouping. The laptop reads the GameCube / Wii disc header as a check on the file name; here the name alone is enough, since the files come from the laptop already checked.

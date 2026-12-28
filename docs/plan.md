@@ -2,7 +2,7 @@
 
 An Android version of the hub for my emulation games only: the library and the launcher, in my wife's look, on a phone in a telescopic controller. Planned 19 Dec 2026 in the laptop hub's repo, moved here and completed on 23 Dec 2026. Back to the [README](../README.md).
 
-**Where I am:** milestone A done (26 Dec 2026): the app shows a scrolling A–Z list of made-up games on the nova 5T, with clean titles made by my own code, and a tap highlights a game. Step 4 done (27 Dec): an emulator chosen for every platform, each started from the laptop with `adb`, and decision 5 taken (real paths). Step 5 done (27 Dec): the app asks for access to the phone's files once and reads the Emulation folder, on Android 10 and on Android 11 and newer. Step 6 done (27 Dec), and milestone B with it: the app reads `platforms.ini` from the phone and lists the real games. Step 8 done (27 Dec): a list and a grid of the same games, each with its image, and a toggle between them. Step 9 done (28 Dec): a tap on the selected game starts it in its platform's emulator, and the app says what's wrong when it can't. Next: step 10, search and the platform filter on the screen.
+**Where I am:** milestone A done (26 Dec 2026): the app shows a scrolling A–Z list of made-up games on the nova 5T, with clean titles made by my own code, and a tap highlights a game. Step 4 done (27 Dec): an emulator chosen for every platform, each started from the laptop with `adb`, and decision 5 taken (real paths). Step 5 done (27 Dec): the app asks for access to the phone's files once and reads the Emulation folder, on Android 10 and on Android 11 and newer. Step 6 done (27 Dec), and milestone B with it: the app reads `platforms.ini` from the phone and lists the real games. Step 8 done (27 Dec): a list and a grid of the same games, each with its image, and a toggle between them. Step 9 done (28 Dec): a tap on the selected game starts it in its platform's emulator, and the app says what's wrong when it can't. Step 10 done (28 Dec), and milestone C with it: a search box and a platform filter above the games. Next: step 11, the look.
 
 ## What it is, and what it isn't
 
@@ -91,7 +91,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 | --- | --- | --- | --- | --- |
 | [x] 8 | List + grid with a toggle, covers from a folder (`%i` pattern) | `LazyVerticalGrid`, loading images (the Coil library), keeping the selection | 3–4 h | ~2 h |
 | [x] 9 | Launch: picking a game opens it in its emulator | building an intent per platform, handing over the file, errors when the emulator is missing | 3–6 h | ~2.5 h |
-| [ ] 10 | Search box + platform filter on the screen (the logic is from step 2) | state hoisting, text fields | 1–1.5 h | |
+| [x] 10 | Search box + platform filter on the screen (the logic is from step 2) | state hoisting, text fields, the keyboard | 1–1.5 h | ~1.4 h |
 
 ### Milestone D: finished v1 (steps 11–13, 5–8 h)
 
@@ -264,6 +264,30 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 - **Left for later:** on Android 11 and newer, try ARMSX2 with a path in its `path` extra (on Android 10 it understood it, but wasn't allowed to read the file).
 - **Knowing when a game ends:** Android doesn't let an app watch another app's process. The app only sees that it's back in front, and that's enough without a timer: the library is simply there again.
 - Controls inside the games are set in each emulator, not in the hub.
+
+**Step 10, done 28 Dec (~1.4 h for 1–1.5 h), and milestone C with it (~5.9 h for 7–11.5 h)**
+- **`SearchBox.kt`** has the text field: a hint, a ✕ that empties it (only when there's text), and the keyboard's Search key, which closes the keyboard. The games follow each letter typed, so there's nothing to confirm.
+- **`PlatformFilter.kt`** has a button with the current choice and the menu it opens. `platformNames` in `Library.kt` makes the menu's names from the games: each one once, A–Z.
+- **`FoundScreen` holds the search text and the chosen platform.** The games shown are `found.games`, then `filterPlatform`, then `searchTitle`; the list and the grid get the same result.
+- **The text field is the state-based kind** (`TextFieldState`), the one Google recommends today. It keeps its text when the phone turns, without extra code.
+- **Decided 28 Dec:**
+
+  | Question | Decision | The other idea |
+  | --- | --- | --- |
+  | How the filter looks | a drop-down button next to List / Grid | a row of chips: one more line, too high with the phone sideways |
+  | What it offers | "All platforms", then only the platforms with games | every platform in `platforms.ini` |
+  | Nothing matches | one line, only when a platform is chosen: `No game matches "moon" on NES.` With all platforms, the empty list says enough | a message every time |
+  | The selected game is filtered out | it stays selected, and is highlighted again when it comes back | drop the selection |
+  | After closing the app | every game, an empty search, all platforms. The view is still remembered | remember the filter, or both as on the laptop |
+
+- **Nothing hides behind the keyboard:** in `MainActivity`, `consumeWindowInsets` then `imePadding` follow `padding(innerPadding)`. Without the first one, the navigation bar's height would count twice.
+- **Two icons:** `close_icon` and `arrow_down_icon`, made with Vector Asset. No icon library added.
+- Tests: one new in `LibraryTest.kt`, 22 in total.
+- Checked on the nova 5T: the menu, search and filter together, both views, the phone turned, coming back from a game, the app closed and opened again. On the laptop's phone emulator: the message, and the last game above the keyboard.
+- **Watch out:** `modifier` (small m) is the function's own parameter and goes to its outermost element only; everything inside starts from `Modifier`. The buttons' row used the small one by mistake, and got the space for the system bars a second time.
+
+**Step 11**
+- With the phone sideways, as in the controller, the screen is only about 360 dp high, and the search box and the buttons already take about 120 of them. Look at that layout too, not only upright.
 
 **Step 12** (swapped with the look on 27 Dec, so the look can be done before I have the phone controller)
 - The look (step 11) should already include how the selected game stands out: the controller's focus will use it.
