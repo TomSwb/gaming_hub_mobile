@@ -9,6 +9,7 @@ data class Game(
     val platform: String = "",
     val cover: String? = null,
     val wide: String? = null,
+    val file: String = "",
 ) : Serializable
 
 private val NAME_PATTERN = Regex(

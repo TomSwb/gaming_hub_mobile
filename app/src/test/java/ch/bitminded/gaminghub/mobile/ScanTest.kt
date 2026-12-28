@@ -20,8 +20,8 @@ class ScanTest {
             "Odd name.cso",
         )
         val expected = listOf(
-            Game("Sky Racers", "Europe", "SLES-00001", "PSP"),
-            Game("Odd name", null, null, "PSP")
+            Game("Sky Racers", "Europe", "SLES-00001", "PSP", null, null, "roms/psp/Sky Racers (Europe) [SLES-00001].ISO"),
+            Game("Odd name", null, null, "PSP", null, null, "roms/psp/Odd name.cso")
         )
 
         assertEquals(expected, gamesFromFileNames(platform, fileNames))
@@ -47,10 +47,14 @@ class ScanTest {
 
         val expected = ScanResult.Found(
             listOf(
-                Game("captain Dot", "Europe", "TEST-3", "PSP"),
-                Game("Sky Racers", "Europe", "SLES-00001", "PSP"),
+                Game("captain Dot", "Europe", "TEST-3", "PSP", null, null, "roms/psp/captain Dot (Europe) [TEST-3].iso"),
+                Game("Sky Racers", "Europe", "SLES-00001", "PSP", null, null, "roms/psp/Sky Racers (Europe) [SLES-00001].iso"),
             ),
             listOf("[GBA] skipped: folder or extensions missing"),
+            listOf(
+                Platform("PSP", "roms/psp", listOf("iso"), null, null, null),
+                Platform("NES", "roms/nes", listOf("nes"), null, null, null)
+            )
         )
         assertEquals(expected, scanGames(folder.root))
     }
@@ -101,8 +105,13 @@ class ScanTest {
         val game = Game(
             "Zebra Express", "Europe", "TEST-4",
             "NES", "covers/nes/TEST-4.png", null,
+            "roms/nes/Zebra Express (Europe) [TEST-4].nes",
         )
-        val expected = ScanResult.Found(listOf(game), emptyList())
+        val expected = ScanResult.Found(
+            listOf(game),
+            emptyList(),
+            listOf(Platform("NES", "roms/nes", listOf("nes"), "covers/nes/%i.png", "covers/wide/%i.jpg", null))
+        )
 
         assertEquals(expected, scanGames(folder.root))
     }

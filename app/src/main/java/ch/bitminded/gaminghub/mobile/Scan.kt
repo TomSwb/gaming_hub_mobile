@@ -8,6 +8,7 @@ sealed interface ScanResult {
     data class Found(
         val games: List<Game>,
         val errors: List<String>,
+        val platforms: List<Platform> = emptyList(),
     ) : ScanResult
 }
 
@@ -36,7 +37,8 @@ fun gamesFromFileNames(platform: Platform, fileNames: List<String>): List<Game> 
         game.copy(
             platform = platform.name,
             cover = imagePath(platform.cover, game.id),
-            wide = imagePath(platform.wide, game.id)
+            wide = imagePath(platform.wide, game.id),
+            file = "${platform.folder}/$it"
         )
     }
 }
@@ -62,6 +64,6 @@ fun scanGames(folder: File): ScanResult {
         )
     }
 
-    return ScanResult.Found(checked.sortedByTitle(), result.errors)
+    return ScanResult.Found(checked.sortedByTitle(), result.errors, result.platforms)
 }
 

@@ -47,15 +47,24 @@ fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier
     val context = LocalContext.current
     var selectedGame by rememberSaveable { mutableStateOf<Game?>(null) }
     var view by rememberSaveable { mutableStateOf(savedView(context)) }
+    var message by remember { mutableStateOf<String?>(null) }
+    val onTap: (Game) -> Unit = { game ->
+        if (game == selectedGame) {
+            val platform = found.platforms.find {
+                it.name == game.platform
+            }
+            message = startGame(context, game, platform)
+        } else {
+            selectedGame = game
+            message = null
+        }
+    }
 
     Column(modifier = modifier) {
         for (error in found.errors) {
-            Text(
-                text = "platforms.ini: $error",
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                color = MaterialTheme.colorScheme.error,
-            )
+            ErrorLine("platforms.ini: $error")
         }
+        message?.let { ErrorLine(it) }
 
         if (found.games.isEmpty()) {
             MessageScreen(
@@ -77,18 +86,27 @@ fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier
                     GameList(
                         games = found.games,
                         selectedGame = selectedGame,
-                        onSelect = { selectedGame = it },
+                        onSelect = onTap,
                     )
 
                 LibraryView.GRID ->
                     GameGrid(
                         games = found.games,
                         selectedGame = selectedGame,
-                        onSelect = { selectedGame = it },
+                        onSelect = onTap,
                     )
             }
         }
     }
+}
+
+@Composable
+private fun ErrorLine(text: String) {
+    Text(
+        text = text,
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        color = MaterialTheme.colorScheme.error,
+    )
 }
 
 @Preview(showBackground = true)
@@ -100,3 +118,4 @@ private fun FoundScreenPreview() {
     )
     GamingHubMobileTheme { FoundScreen(found = found, onRetry = {}) }
 }
+
