@@ -1,41 +1,41 @@
+<div align="center">
+
+<img src="assets/branding/remote_icon.svg" width="150" alt="The app's icon: a game controller">
+
 # Gaming_Hub_Mobile - a program by TomSwb
+
+**All my emulation games in one library on my phone: pick one, press a button, play.**
+
+Version 1.0.1 · Android 10 and newer · Kotlin and Jetpack Compose
+
+[What it does](#what-it-does) · [Controller](#the-controller) · [Install](#install) · [Phone](#phone-and-controller) · [Docs](#documentation)
+
+</div>
+
+---
 
 ## Description
 
-#### Goal:
+The Android version of my [Gaming Hub](https://github.com/TomSwb/gaming_hub), for my emulation games only, in my wife's look. Made for a phone in a telescopic controller. It is also a learning project: Kotlin, Jetpack Compose and Android were all new to me.
 
-The Android version of my [Gaming Hub](https://github.com/TomSwb/gaming_hub), for my emulation games only: a library that shows the games on my phone, and a launcher that opens each one in the right emulator, in my wife's look. Made for a phone in a telescopic controller.
+> ✅ **v1 is finished** (29 Dec 2026, ~18.5 h). Next: Steam games. Progress: [`docs/plan.md`](docs/plan.md).
 
-It is also a learning project: Kotlin, Jetpack Compose and Android, all new to me.
+### What it does
 
-> ✅ **v1 is finished: version 1.0.1** (29 Dec 2026). I find a game in a list or a grid, by its cover, its platform or a search, press one button, and it starts in its emulator. By touch or with a controller only, in my wife's colours. When something is missing (the access, the folder, the platforms file, the games, the emulator), it says what. Next: Steam games. Plan and progress: [`docs/plan.md`](docs/plan.md).
-
-#### Brief overview:
-
-| Part | Shows / does |
+| | |
 | --- | --- |
-| Library | Every game in the phone's game folders, in a list or a grid with covers, with search and a platform filter |
-| Launcher | Picking a game opens it in its platform's emulator |
-| Look | My wife's five colours and her controller icon |
+| 📚 **Library** | Every game in the phone's game folders, A–Z, in a list or a grid with covers |
+| 🔎 **Search and filter** | By title and by platform, together |
+| 🚀 **Launcher** | Starts each game in its platform's emulator: Dolphin, RetroArch, PPSSPP or ARMSX2 |
+| 🎮 **Controller** | The whole app works without touching the screen |
+| 🎨 **Look** | My wife's five colours and her controller icon, upright or sideways |
+| 💬 **Clear messages** | When the access, the folder, a file, the games or the emulator is missing, it says which one |
 
-Not in v1: session timer and breaks, live stats, sound and power sections, which stay on the laptop hub, and Steam games, which come right after v1 ([why](docs/plan.md#what-it-is-and-what-it-isnt)).
+**One rule: the app does nothing while a game runs.** No background service, no timers, no polling. Measured on my phone: no processor time at all during a minute of play.
 
-**Rule: the app does nothing while a game runs.** No background service, no timers, no polling.
+**Not in v1:** session timer, live stats, sound and power sections, which stay on the laptop hub, and Steam games, which come next ([why](docs/plan.md#what-it-is-and-what-it-isnt)).
 
-## Instructions
-
-To build and run it:
-
-1. Install [Android Studio](https://developer.android.com/studio), open this folder in it, and wait for the Gradle sync.
-2. On the phone, turn on [USB debugging](https://developer.android.com/studio/debug/dev-options), plug it in and approve the computer.
-3. Pick the phone in the top bar and click **Run**. This installs **Hub debug**, the version for trying things out. The real one is [below](#the-release-version).
-4. On the phone, make a folder called `Emulation` in the internal storage, with the games inside: `roms/nes`, `roms/ps2`, and so on.
-5. Copy [`platforms.example.ini`](platforms.example.ini) into it under the name `platforms.ini`. It says which folder, which file types and which emulator belong to each platform. From the root of this repo: `adb push platforms.example.ini /sdcard/Emulation/platforms.ini`
-6. Images, if you have some: covers in `Emulation/covers/<platform>/`, wide images in `Emulation/covers/wide/`, each named after its game's ID ([details](docs/from-the-laptop-hub.md#covers-step-8)). A game without one shows a controller instead.
-7. In the app, tap **Allow access**: Android 10 shows a pop-up, Android 11 and newer opens a settings page with a switch. It's asked once.
-8. Install and set up the emulators ([which ones, and how](docs/emulators.md)). Then tap a game to select it, and tap it again to start it.
-
-**With a controller:**
+### The controller
 
 | Button | Does |
 | --- | --- |
@@ -46,7 +46,22 @@ To build and run it:
 | Y | goes to the search box |
 | L2 / R2 | previous / next platform |
 
-The search box's ✕ only works by touch. The controls inside the games are set in each emulator ([my settings](docs/emulators.md#the-controller)).
+By touch, the first tap selects a game and a second one starts it. The search box's ✕ only works by touch. The controls inside the games are set in each emulator ([my settings](docs/emulators.md#the-controller)).
+
+## Install
+
+There's no ready-made download: the app is built from this repo.
+
+### Build and run it
+
+1. Install [Android Studio](https://developer.android.com/studio), open this folder in it, and wait for the Gradle sync.
+2. On the phone, turn on [USB debugging](https://developer.android.com/studio/debug/dev-options), plug it in and approve the computer.
+3. Pick the phone in the top bar and click **Run**. This installs **Hub debug**, the version for trying things out. The real one is [below](#the-release-version).
+4. On the phone, make a folder called `Emulation` in the internal storage, with the games inside: `roms/nes`, `roms/ps2`, and so on.
+5. Copy [`platforms.example.ini`](platforms.example.ini) into it under the name `platforms.ini`. It says which folder, which file types and which emulator belong to each platform. From the root of this repo: `adb push platforms.example.ini /sdcard/Emulation/platforms.ini`
+6. Images, if you have some: covers in `Emulation/covers/<platform>/`, wide images in `Emulation/covers/wide/`, each named after its game's ID ([details](docs/from-the-laptop-hub.md#covers-step-8)). A game without one shows a controller instead.
+7. In the app, tap **Allow access**: Android 10 shows a pop-up, Android 11 and newer opens a settings page with a switch. It's asked once.
+8. Install and set up the emulators ([which ones, and how](docs/emulators.md)). Then tap a game to select it, and tap it again to start it.
 
 ### The release version
 
