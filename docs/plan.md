@@ -2,7 +2,7 @@
 
 An Android version of the hub for my emulation games only: the library and the launcher, in my wife's look, on a phone in a telescopic controller. Planned 19 Dec 2026 in the laptop hub's repo, moved here and completed on 23 Dec 2026. Back to the [README](../README.md).
 
-**Where I am:** milestone A done (26 Dec 2026): the app shows a scrolling A–Z list of made-up games on the nova 5T, with clean titles made by my own code, and a tap highlights a game. Step 4 done (27 Dec): an emulator chosen for every platform, each started from the laptop with `adb`, and decision 5 taken (real paths). Step 5 done (27 Dec): the app asks for access to the phone's files once and reads the Emulation folder, on Android 10 and on Android 11 and newer. Step 6 done (27 Dec), and milestone B with it: the app reads `platforms.ini` from the phone and lists the real games. Step 8 done (27 Dec): a list and a grid of the same games, each with its image, and a toggle between them. Step 9 done (28 Dec): a tap on the selected game starts it in its platform's emulator, and the app says what's wrong when it can't. Step 10 done (28 Dec), and milestone C with it: a search box and a platform filter above the games. Next: step 11, the look.
+**Where I am:** milestone A done (26 Dec 2026): the app shows a scrolling A–Z list of made-up games on the nova 5T, with clean titles made by my own code, and a tap highlights a game. Step 4 done (27 Dec): an emulator chosen for every platform, each started from the laptop with `adb`, and decision 5 taken (real paths). Step 5 done (27 Dec): the app asks for access to the phone's files once and reads the Emulation folder, on Android 10 and on Android 11 and newer. Step 6 done (27 Dec), and milestone B with it: the app reads `platforms.ini` from the phone and lists the real games. Step 8 done (27 Dec): a list and a grid of the same games, each with its image, and a toggle between them. Step 9 done (28 Dec): a tap on the selected game starts it in its platform's emulator, and the app says what's wrong when it can't. Step 10 done (28 Dec), and milestone C with it: a search box and a platform filter above the games. Step 11 done (29 Dec): my wife's colours, a layout for the phone sideways, and the controller as the app icon. Next: step 12, the controller.
 
 ## What it is, and what it isn't
 
@@ -99,7 +99,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 
 | # | Step | What I learn | Estimate | Actual |
 | --- | --- | --- | --- | --- |
-| [ ] 11 | The look: my wife's five colours as the app's theme, the app icon | Material theme, resources, adaptive icons | 2–3 h | |
+| [x] 11 | The look: my wife's five colours as the app's theme, the app icon | Material theme, resources, adaptive icons | 2–3 h | ~1.1 h |
 | [ ] 12 | Controller navigation: the whole app usable with a pad (D-pad moves, A opens, B goes back) | focus in Compose, key events | 2–3 h | |
 | [ ] 13 | Wrap-up: release version on the phone, check that nothing runs in the background while playing, README | build types, signing my own app | 1–2 h | |
 
@@ -286,11 +286,31 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 - Checked on the nova 5T: the menu, search and filter together, both views, the phone turned, coming back from a game, the app closed and opened again. On the laptop's phone emulator: the message, and the last game above the keyboard.
 - **Watch out:** `modifier` (small m) is the function's own parameter and goes to its outermost element only; everything inside starts from `Modifier`. The buttons' row used the small one by mistake, and got the space for the system bars a second time.
 
-**Step 11**
-- With the phone sideways, as in the controller, the screen is only about 360 dp high, and the search box and the buttons already take about 120 of them. Look at that layout too, not only upright.
+**Step 11, done 29 Dec (~1.1 h for 2–3 h)**
+- **The theme** is in `ui/theme/`: `Color.kt` has the five colours, `Theme.kt` gives each Material role one of them. Always dark: the light scheme and the phone's own colours (Android 12+) are gone. Which role has which colour: [`from-the-laptop-hub.md`](from-the-laptop-hub.md#in-the-app).
+- **Before the app draws:** `res/values/themes.xml` colours the window and both system bars ink, so nothing flashes white or black at the start. `navigationBarColor` and `statusBarColor` are marked as deprecated: they do nothing on Android 15 and newer, where the bars show the window behind them, but the nova needs them. Once the app runs, `enableEdgeToEdge` with `SystemBarStyle.dark` keeps the bars' icons light, even with the phone in light mode.
+- **Sideways** (a window at least 600 dp wide): the search box, List / Grid and the platform button share one line, about 50 dp more for the games. The list is a `LazyVerticalGrid` now, with as many columns of at least 320 dp as fit: one upright, two sideways.
+- **The platform menu** looks like its button: same width (140 dp), same margins, round corners and a thin border. It's never higher than half the window and scrolls inside. Before that, sideways, it didn't fit under the button and jumped to the top.
+- **The app icon** is an adaptive icon: `@color/ink` behind, the controller in front. `ic_launcher_foreground.xml` is an inset (20 dp) around `remote_icon.xml`, so the drawing exists only once and no phone's mask cuts it. The template's `.webp` icons are deleted: only phones older than Android 8 need them.
+- **Decided 29 Dec:**
+
+  | Question | Decision | The other ideas |
+  | --- | --- | --- |
+  | `primary` (main buttons, the search box in use) | green | navy: the cursor and the border would nearly disappear on ink (contrast 2.0) |
+  | The selected game | navy background only | plus a green border, or a green border only |
+  | Titles in the grid | `minLines = 1`: no empty line under a short title | 2: the platform names line up |
+  | Platform names | green, and smaller than the title | |
+  | Error lines | plain orchid | bold, or sky text in an orchid frame |
+  | Sideways | one line above the games, two columns in the list | the controls scroll away with the games |
+  | The icon's background | ink | navy, sky; transparent isn't reliable on Android |
+  | Themed icons (Android 13+) | the controller's silhouette, without its buttons | a second drawing with the buttons cut out |
+
+- Checked on the nova 5T: the start, both views upright and sideways, the menu, the keyboard, a game started and quit. On the laptop's phone emulator: an error line.
+- No new test: 22 in total.
+- **Watch out:** Android Studio's previews can show black text on white. The `Scaffold` that sets the background and the text colour is in `MainActivity`, so judge the colours in the app.
 
 **Step 12** (swapped with the look on 27 Dec, so the look can be done before I have the phone controller)
-- The look (step 11) should already include how the selected game stands out: the controller's focus will use it.
+- The selected game stands out with a navy background only (step 11). Navy on ink is a weak contrast (2.0), and with a pad that mark is the only way to know where you are: check it at arm's length, and add a green border if it isn't enough.
 - The GameSir X5s isn't bought. The plan is to test with my wired Night Blossom pad through a USB-C adapter; whether the nova 5T accepts it is checked first.
 
 **Step 13**

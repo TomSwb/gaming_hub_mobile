@@ -111,12 +111,31 @@ adb -d shell 'cd /sdcard/Emulation/covers && for f in gc/* wii/* ps2/* n64/*; do
 | Navy | `#3A5294` | buttons, selected row, empty cover slots; never text |
 | Sky | `#B4E0F4` | text |
 | Green | `#ADD18E` | accent: headings, active buttons, platform names |
-| Orchid | `#A167A5` | warnings, bold only |
+| Orchid | `#A167A5` | warnings, bold only on the laptop |
 
 - Dark only.
 - Sky and green are about equally bright: never tell two states apart by those two colours alone.
 - In [`assets/branding/`](../assets/branding): `color_palette.jpg` and `remote_icon.svg` (the controller: app icon and cover placeholder). Copied from the laptop hub, where the originals live. Her break and eye icons aren't here: they belong to the timer.
 - The icon was clear on the laptop at 48 px and up; at 16 px the buttons blur into the body.
+
+### In the app
+
+Done 29 Dec 2026. Compose's components ask for a **role**, and `Theme.kt` says which colour plays it. The number is the contrast between the two.
+
+| Role | Colour / text on it | Where |
+| --- | --- | --- |
+| `background`, `surface` | Ink / Sky (10.5) | the screen |
+| `onSurfaceVariant` | Sky | the search hint and icons |
+| `primary` | Green / Ink (8.6) | main buttons, the search box in use, platform names |
+| `primaryContainer` | Navy / Sky (5.3) | the selected game |
+| `secondaryContainer` | Green / Ink (8.6) | the active half of List / Grid |
+| `surfaceContainer` | Navy / Sky (5.3) | the platform menu |
+| `outline`, `outlineVariant` | Sky | thin borders |
+| `error` | Orchid on Ink (3.5) | error lines |
+
+- **Different from the laptop:** main buttons are green, not navy, and the warnings aren't bold.
+- **Ink is written twice:** in `Color.kt` for Compose, and in `res/values/colors.xml` for the window before the app draws and for the icon.
+- **The app icon:** the controller on ink.
 
 ## Not carried over
 

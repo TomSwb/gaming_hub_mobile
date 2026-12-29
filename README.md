@@ -8,7 +8,7 @@ The Android version of my [Gaming Hub](https://github.com/TomSwb/gaming_hub), fo
 
 It is also a learning project: Kotlin, Jetpack Compose and Android, all new to me.
 
-> 🚧 **In progress: three of four milestones are done: I find a game, tap it, and it starts in its emulator** (28 Dec 2026). It asks for access once, reads the platforms file, and shows every game it finds A–Z, with a clean title, its platform and its image. A search box and a platform filter narrow the list. A first tap selects a game, a second one starts it. When something is missing (the access, the folder, the platforms file, the games, the emulator), it says what. Next: the look (step 11). Plan and progress: [`docs/plan.md`](docs/plan.md).
+> 🚧 **In progress: three of four milestones are done: I find a game, tap it, and it starts in its emulator**, now in my wife's colours (29 Dec 2026). It asks for access once, reads the platforms file, and shows every game it finds A–Z, with a clean title, its platform and its image. A search box and a platform filter narrow the list. A first tap selects a game, a second one starts it. When something is missing (the access, the folder, the platforms file, the games, the emulator), it says what. With the phone sideways, as in a controller, the games get more room. Next: the controller (step 12). Plan and progress: [`docs/plan.md`](docs/plan.md).
 
 #### Brief overview:
 
