@@ -336,7 +336,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 - **`SearchBox.kt`:** with `showKeyboardOnFocus = false`, Compose opens the keyboard for a tap only, not for A. So `wantsKeyboard` turns the option on when A is pressed, and off again when the focus leaves.
 - Tests: one new in `LibraryTest.kt`, 23 in total.
 - Checked on the nova 5T with the pad and by touch: both views, a game started and quit, both ways of opening the app, the search box, the platform menu, every shortcut.
-- **Left for the emulators:** PS2 and PSP games take the pad as it is; GameCube, Wii and N64 need it mapped in Dolphin and RetroArch ([`emulators.md`](emulators.md#the-controller)).
+- **Left for the emulators:** PS2 and PSP games take the pad as it is; GameCube, Wii, N64 and NES were mapped in Dolphin and RetroArch the same day, just before step 13 ([`emulators.md`](emulators.md#the-controller)).
 - **Watch out:** the order in a `Modifier` chain counts. `onFocusChanged`, `focusRequester` and `onKeyEvent` work for what comes after them, so they go before `clickable` or `focusable`.
 
 ### `adb` over Wi-Fi

@@ -46,7 +46,7 @@ To build and run it:
 | Y | goes to the search box |
 | L2 / R2 | previous / next platform |
 
-The search box's ✕ only works by touch. The controls inside the games are set in each emulator.
+The search box's ✕ only works by touch. The controls inside the games are set in each emulator ([my settings](docs/emulators.md#the-controller)).
 
 - **File names:** `Title (Region) [ID].ext`. Another name works too, and is shown whole.
 - **New games, new images or a changed `platforms.ini`:** the app looks when it starts, so close it completely and open it again.
