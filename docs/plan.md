@@ -42,7 +42,7 @@ An Android version of the hub for my emulation games only: the library and the l
 
 | # | Question | Options | Status |
 | --- | --- | --- | --- |
-| 1 | Where the code lives | (A) its own repo; (B) an `android/` folder in `gaming_hub` | **Decided 23 Dec: A**, this repo (private) |
+| 1 | Where the code lives | (A) its own repo; (B) an `android/` folder in `gaming_hub` | **Decided 23 Dec: A**, this repo (public since 29 Dec) |
 | 2 | Application id | e.g. `ch.bitminded.gaminghub.mobile` | **Decided 23 Dec: `ch.bitminded.gaminghub.mobile`.** Same domain as the laptop hub (`ch.bitminded.GamingHub`), all lowercase as usual on Android. Never changes: with another id, Android sees another app. |
 | 3 | Where the games live on the phone | e.g. `Emulation/roms/<platform>/` on internal storage | **Decided 23 Dec: `Emulation/` on internal storage**, with `roms/<platform>/` and `covers/<platform>/` inside, the laptop's layout and folder names. Only the games I want on the phone get copied. |
 | 4 | How the platforms are described | (A) a `platforms.ini` in the Emulation folder, the laptop's format plus an Android launch line; (B) built into the app | **Decided 23 Dec: A.** I know the format, and adding or changing an emulator needs no rebuild. The launch line's format (decided 27 Dec): [`from-the-laptop-hub.md`](from-the-laptop-hub.md#the-launch-line-step-9). |
