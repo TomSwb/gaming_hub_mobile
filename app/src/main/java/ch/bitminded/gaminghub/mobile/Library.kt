@@ -22,3 +22,10 @@ fun List<Game>.platformNames(): List<String> {
         .distinct()
         .sortedBy { it.lowercase() }
 }
+
+fun nextPlatform(platforms: List<String>, selected: String?, step: Int): String? {
+    val choices = listOf(null) + platforms
+    val index = (choices.indexOf(selected) + step).mod(choices.size)
+
+    return choices[index]
+}

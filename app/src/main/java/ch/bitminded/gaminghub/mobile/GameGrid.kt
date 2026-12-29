@@ -14,6 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -21,7 +22,12 @@ import androidx.compose.ui.unit.dp
 import ch.bitminded.gaminghub.mobile.ui.theme.GamingHubMobileTheme
 
 @Composable
-fun GameTile(game: Game, selected: Boolean, onClick: () -> Unit) {
+fun GameTile(
+    game: Game,
+    selected: Boolean,
+    onFocus: () -> Unit,
+    onClick: () -> Unit
+) {
     val tileColor = if (selected) {
         MaterialTheme.colorScheme.primaryContainer
     } else {
@@ -31,6 +37,11 @@ fun GameTile(game: Game, selected: Boolean, onClick: () -> Unit) {
     Column(
         modifier = Modifier
             .background(tileColor)
+            .onFocusChanged {
+                if (it.isFocused) {
+                    onFocus()
+                }
+            }
             .clickable(onClick = onClick)
             .padding(8.dp)
     ) {
@@ -58,6 +69,7 @@ fun GameTile(game: Game, selected: Boolean, onClick: () -> Unit) {
 fun GameGrid(
     games: List<Game>,
     selectedGame: Game?,
+    onFocus: (Game) -> Unit,
     onSelect: (Game) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -73,6 +85,7 @@ fun GameGrid(
             GameTile(
                 game = game,
                 selected = game == selectedGame,
+                onFocus = { onFocus(game) },
                 onClick = { onSelect(game) }
             )
         }
@@ -88,6 +101,7 @@ private fun GameGridPreview() {
         GameGrid(
             games = games,
             selectedGame = games.first(),
+            onFocus = {},
             onSelect = {},
         )
     }

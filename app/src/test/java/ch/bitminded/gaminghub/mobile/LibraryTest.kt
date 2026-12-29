@@ -48,4 +48,15 @@ class LibraryTest {
         assertEquals(listOf("GBA", "PSP", "Wii"), games.platformNames())
         assertEquals(listOf("GameCube", "GB", "NES"), mixed.platformNames())
     }
+
+    @Test
+    fun platformsGoRound() {
+        val platforms = listOf("GBA", "PSP", "Wii")
+
+        assertEquals("GBA", nextPlatform(platforms, null, 1))
+        assertEquals("PSP", nextPlatform(platforms, "GBA", 1))
+        assertEquals(null, nextPlatform(platforms, "Wii", 1))
+        assertEquals("Wii", nextPlatform(platforms, null, -1))
+        assertEquals(null, nextPlatform(platforms, "GBA", -1))
+    }
 }

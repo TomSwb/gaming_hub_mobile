@@ -17,13 +17,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ch.bitminded.gaminghub.mobile.ui.theme.GamingHubMobileTheme
 
 @Composable
-fun GameRow(game: Game, selected: Boolean, onClick: () -> Unit) {
+fun GameRow(game: Game, selected: Boolean, onFocus: () -> Unit, onClick: () -> Unit) {
     val rowColor = if (selected) {
         MaterialTheme.colorScheme.primaryContainer
     } else {
@@ -34,6 +35,11 @@ fun GameRow(game: Game, selected: Boolean, onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .background(rowColor)
+            .onFocusChanged {
+                if (it.isFocused) {
+                    onFocus()
+                }
+            }
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -63,6 +69,7 @@ fun GameRow(game: Game, selected: Boolean, onClick: () -> Unit) {
 fun GameList(
     games: List<Game>,
     selectedGame: Game?,
+    onFocus: (Game) -> Unit,
     onSelect: (Game) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -75,7 +82,12 @@ fun GameList(
         state = listState
     ) {
         items(games) { game ->
-            GameRow(game = game, selected = game == selectedGame, onClick = { onSelect(game) })
+            GameRow(
+                game = game,
+                selected = game == selectedGame,
+                onFocus = { onFocus(game) },
+                onClick = { onSelect(game) },
+            )
         }
     }
 }
@@ -85,7 +97,14 @@ fun GameList(
 private fun GameRowPreview() {
     val game = gameFromFileName("Sky Racers (Europe) [SLES-00001].iso")
         .copy(platform = "PSP")
-    GamingHubMobileTheme { GameRow(game = game, selected = true, onClick = {}) }
+    GamingHubMobileTheme {
+        GameRow(
+            game = game,
+            selected = true,
+            onFocus = {},
+            onClick = {},
+        )
+    }
 }
 
 @Preview(showBackground = true)
@@ -95,6 +114,7 @@ private fun GameListPreview() {
         GameList(
             games = sampleGames(),
             selectedGame = null,
+            onFocus = {},
             onSelect = {},
         )
     }
