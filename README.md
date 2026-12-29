@@ -10,6 +10,12 @@ Version 1.0.1 · Android 10 and newer · Kotlin and Jetpack Compose
 
 [What it does](#what-it-does) · [Controller](#the-controller) · [Install](#install) · [Phone](#phone-and-controller) · [Docs](#documentation)
 
+| Grid | List |
+| --- | --- |
+| ![The grid view on a phone held sideways: covers, or the controller icon where there's no cover](docs/screenshots/grid_view.png) | ![The list view on a phone held sideways: two columns of games with their platform](docs/screenshots/list_view.png) |
+
+*The controller icon stands in for a missing cover. The games here are empty test files.*
+
 </div>
 
 ---
