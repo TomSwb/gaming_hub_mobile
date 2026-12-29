@@ -13,7 +13,10 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
@@ -26,7 +29,8 @@ fun GameTile(
     game: Game,
     selected: Boolean,
     onFocus: () -> Unit,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val tileColor = if (selected) {
         MaterialTheme.colorScheme.primaryContainer
@@ -35,7 +39,7 @@ fun GameTile(
     }
 
     Column(
-        modifier = Modifier
+        modifier = modifier
             .background(tileColor)
             .onFocusChanged {
                 if (it.isFocused) {
@@ -71,6 +75,7 @@ fun GameGrid(
     selectedGame: Game?,
     onFocus: (Game) -> Unit,
     onSelect: (Game) -> Unit,
+    selectedFocus: FocusRequester,
     modifier: Modifier = Modifier,
 ) {
     val start = games.indexOf(selectedGame).coerceAtLeast(0)
@@ -86,7 +91,12 @@ fun GameGrid(
                 game = game,
                 selected = game == selectedGame,
                 onFocus = { onFocus(game) },
-                onClick = { onSelect(game) }
+                onClick = { onSelect(game) },
+                modifier = if (game == selectedGame) {
+                    Modifier.focusRequester(selectedFocus)
+                } else {
+                    Modifier
+                },
             )
         }
     }
@@ -102,6 +112,7 @@ private fun GameGridPreview() {
             games = games,
             selectedGame = games.first(),
             onFocus = {},
+            selectedFocus = remember { FocusRequester() },
             onSelect = {},
         )
     }

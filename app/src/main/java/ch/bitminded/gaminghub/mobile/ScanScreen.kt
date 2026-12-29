@@ -70,6 +70,7 @@ fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier
     var selectedPlatform by rememberSaveable { mutableStateOf<String?>(null) }
     val isWide = LocalWindowInfo.current.containerDpSize.width >= 600.dp
     val gamesFocus = remember { FocusRequester() }
+    val selectedFocus = remember { FocusRequester() }
     val screenFocus = remember { FocusRequester() }
     val searchFocus = remember { FocusRequester() }
     val inputMode = LocalInputModeManager.current.inputMode
@@ -214,6 +215,7 @@ fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier
                         selectedGame = selectedGame,
                         onFocus = selectGame,
                         onSelect = onTap,
+                        selectedFocus = selectedFocus,
                         modifier = Modifier.focusRequester(gamesFocus),
                     )
 
@@ -222,8 +224,20 @@ fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier
                         selectedGame = selectedGame,
                         onFocus = selectGame,
                         onSelect = onTap,
+                        selectedFocus = selectedFocus,
                         modifier = Modifier.focusRequester(gamesFocus),
                     )
+                }
+            }
+
+            LaunchedEffect(view) {
+                if (inputMode == InputMode.Keyboard) {
+                    withFrameNanos {  }
+                    if (selectedGame in shownGames) {
+                        selectedFocus.requestFocus()
+                    } else {
+                        gamesFocus.requestFocus()
+                    }
                 }
             }
         }

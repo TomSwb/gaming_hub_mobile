@@ -15,8 +15,11 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
@@ -24,7 +27,13 @@ import androidx.compose.ui.unit.dp
 import ch.bitminded.gaminghub.mobile.ui.theme.GamingHubMobileTheme
 
 @Composable
-fun GameRow(game: Game, selected: Boolean, onFocus: () -> Unit, onClick: () -> Unit) {
+fun GameRow(
+    game: Game,
+    selected: Boolean,
+    onFocus: () -> Unit,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val rowColor = if (selected) {
         MaterialTheme.colorScheme.primaryContainer
     } else {
@@ -32,7 +41,7 @@ fun GameRow(game: Game, selected: Boolean, onFocus: () -> Unit, onClick: () -> U
     }
 
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .background(rowColor)
             .onFocusChanged {
@@ -71,6 +80,7 @@ fun GameList(
     selectedGame: Game?,
     onFocus: (Game) -> Unit,
     onSelect: (Game) -> Unit,
+    selectedFocus: FocusRequester,
     modifier: Modifier = Modifier,
 ) {
     val start = games.indexOf(selectedGame).coerceAtLeast(0)
@@ -87,6 +97,11 @@ fun GameList(
                 selected = game == selectedGame,
                 onFocus = { onFocus(game) },
                 onClick = { onSelect(game) },
+                modifier = if (game == selectedGame) {
+                    Modifier.focusRequester(selectedFocus)
+                } else {
+                    Modifier
+                },
             )
         }
     }
@@ -115,6 +130,7 @@ private fun GameListPreview() {
             games = sampleGames(),
             selectedGame = null,
             onFocus = {},
+            selectedFocus = remember { FocusRequester() },
             onSelect = {},
         )
     }
