@@ -56,7 +56,7 @@ By touch, the first tap selects a game and a second one starts it. The search bo
 
 ## Install
 
-There's no ready-made download: the app is built from this repo.
+**The quick way:** download the APK from the [latest release](https://github.com/TomSwb/gaming_hub_mobile/releases/latest) and open it on the phone (Android asks to allow installs from your browser). Then go on with step 4 below. To build it yourself, start at step 1.
 
 ### Build and run it
 
@@ -105,7 +105,7 @@ It installs on **every** connected device. `JAVA_HOME` is where Android Studio's
 - **Runs on:** Android 10 (API 29) and newer.
 - **Access:** the app needs to read the phone's shared files to find the games. It only reads, and never writes there.
 - **Written in:** Kotlin and Jetpack Compose.
-- **Installed:** from my laptop with `adb`, over USB or Wi-Fi. No Play Store.
+- **Installed:** from the APK of a release, or from a laptop with `adb`. No Play Store.
 
 ## Phone and controller
 
