@@ -55,52 +55,68 @@ What happens when a game is started from the hub while another one is still open
 
 ## The controller
 
-GameSir G8+ MFi on the nova 5T, mapped on 29 Dec 2026. The hub has no part in this: each emulator has its own mapping. Buttons are named as on the pad; "Menu" and "View" are the right and left small middle buttons.
+GameSir G8+ MFi on the nova 5T, 29 Dec 2026. The hub has no part in this: each emulator has its own mapping, set once in its own settings. Buttons are mapped **by position**, as on the laptop.
 
 | Emulator | With the controller |
 | --- | --- |
 | ARMSX2 (PS2), PPSSPP (PSP) | work as they are |
 | Dolphin (GameCube, Wii) | mapped by hand, below |
-| RetroArch (N64, NES) | "not configured" at first: mapped once for every console, below |
+| RetroArch (N64, NES; the other consoles use the same mapping) | "not configured" at first, mapped once, below |
 
 ### Dolphin: GameCube
 
-Settings → **GameCube Input** → GameCube Controller 1 = **Standard Controller**, then its own settings page. **Device** = the GameSir, first of all. Then tap a line and press the button. Same layout as on the laptop, by position:
+Settings → **GameCube Input** → **GameCube Controller 1** = **Standard Controller**, then its own settings page. **Device** = the GameSir, first of all.
 
-| GameCube | Pad |
+| GameCube | GameSir |
 | --- | --- |
-| A, B, X, Y | A, X, B, Y |
-| Z, Start | R1, Menu |
+| A / B / X / Y | A / X / B / Y |
+| Z | R1 |
+| Start | Menu |
 | Control Stick, C Stick, D-Pad | left stick, right stick, D-pad |
 | L and L-Analog, R and R-Analog | L2, R2 |
 
-- **Hide the touch buttons:** in a game, Back → Overlay Controls → Toggle Controls → Toggle All. The same path brings them back.
-
 ### Dolphin: Wii
 
-Settings → **Wii Input** → Wii Remote 1 = **Emulated Wii Remote**, then its settings page, **Device** = the GameSir. Two profiles, saved with Profiles → (New Profile) → Save:
+Settings → **Wii Input** → **Wii Remote 1** = **Emulated Wii Remote**, then its own settings page, with the GameSir as **Device**. Two profiles, each saved with **Profiles** → **(New Profile)** → **Save**:
 
-| Wii Remote | `Sideways` | `Nunchuk` |
+| | `Sideways` | `Nunchuk` |
 | --- | --- | --- |
 | Sideways Wii Remote (under Options) | on | off |
 | Extension | None | Nunchuk |
-| A, B | B, not mapped | A, R2 |
-| 1, 2 | X, A | X, Y |
-| −, + | View, Menu | View, Menu |
+| A | B | A |
+| B | not mapped | R2 |
+| 1 / 2 | X / A | X / Y |
+| − / + | View / Menu | View / Menu |
 | D-Pad | D-pad | D-pad |
 | Shake X, Y and Z | R1 | R1 |
-| Nunchuk: stick, C, Z | | left stick, L1, L2 |
+| Nunchuk stick, C, Z | | left stick, L1, L2 |
 
-- **`Nunchuk` is the normal mapping.** A game played sideways gets the other one: long press on it in Dolphin's list → Edit Game Settings → Wii Input → Wii Remote 1 → Profile = `Sideways`.
+- **`Nunchuk` is the active mapping,** so every game uses it unless told otherwise.
+- **For a game held sideways:** long press on it in Dolphin's list → **Edit Game Settings** → **Wii Input** → **Wii Remote 1** → **Profile** = `Sideways`.
 - **Not mapped:** HOME, and pointing at the screen.
 
 ### RetroArch
 
-In RetroArch itself, not from a game: Settings → Input → RetroPad Binds → Port 1 Controls → **Set All Controls**, then **Save Controller Profile** ([docs](https://docs.libretro.com/guides/controller-autoconfiguration)), then Quit RetroArch. The next game says "configured".
+Settings → Input → RetroPad Binds → Port 1 Controls → **Set All Controls**, then **Save Controller Profile** on the same page, then **Quit RetroArch** from its main menu.
 
-- **Its virtual pad has the Super Nintendo's letters,** so go by position: B = pad A, A = pad B, Y = pad X, X = pad Y. The rest has the same names.
-- **N64:** nothing more to set. The left stick moves, the right stick is the C buttons.
-- **NES, the left stick as a D-pad:** in a game, RetroArch's menu → Controls → Port 1 Controls → **Analog to Digital Type = Left Analog**, then Controls → Manage Remap Files → **Save Core Remap File**. It counts for every NES game, not for the N64.
+The RetroPad has the letters of a Super Nintendo pad, so go by position:
+
+| RetroPad | GameSir |
+| --- | --- |
+| B (down) / A (right) / Y (left) / X (up) | A / B / X / Y |
+| Select / Start | View / Menu |
+| L, R, L2, R2 | L1, R1, L2, R2 |
+| L3, R3 | click the left, the right stick |
+| D-Pad, left and right analog | the same on the pad |
+
+- **N64:** A = A, B = X, Z = L2, R = R1, C buttons = right stick, Start = Menu.
+- **NES:** A = B, Start = Menu. Y also acts as A.
+- **NES, the left stick as a D-pad:** in a game, RetroArch's menu → Controls → Port 1 Controls → **Analog to Digital Type** = **Left Analog**, then Controls → Manage Remap Files → **Save Core Remap File**. It counts for every NES game, not for the N64.
+- **On the next phone:** the saved profile is a small file. [RetroArch's docs](https://docs.libretro.com/guides/controller-autoconfiguration) place it in the phone's `RetroArch/autoconfig/android` folder (not checked on the nova yet), so it could be copied instead of mapping again.
+
+### The touch buttons in Dolphin
+
+Drawn over the game until they're turned off: in a game, Back → **Overlay Controls** → **Toggle Controls** → **Toggle All**. The same path brings them back, to play without the pad.
 
 ## Testing a line by hand
 
