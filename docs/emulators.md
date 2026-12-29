@@ -53,6 +53,16 @@ What happens when a game is started from the hub while another one is still open
 - **Save in the game first,** with every emulator: a replaced game is closed without asking.
 - **Tried and dropped for Dolphin:** `--activity-clear-task`, which closes the emulator's screens before starting the new game. Dolphin went to its own menu and crashed. The hub doesn't know that option, so a line with it "can't be read".
 
+## The controller
+
+GameSir G8+ MFi on the nova 5T, 29 Dec 2026. The hub has no part in this: each emulator has its own mapping.
+
+| Emulator | With the controller |
+| --- | --- |
+| ARMSX2 (PS2), PPSSPP (PSP) | work as they are |
+| Dolphin (GameCube, Wii), RetroArch (N64) | to map in the emulator's own settings, not done yet |
+| RetroArch (NES) | not tried yet |
+
 ## Testing a line by hand
 
 A path (Dolphin):

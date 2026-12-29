@@ -8,7 +8,7 @@ The Android version of my [Gaming Hub](https://github.com/TomSwb/gaming_hub), fo
 
 It is also a learning project: Kotlin, Jetpack Compose and Android, all new to me.
 
-> 🚧 **In progress: three of four milestones are done: I find a game, tap it, and it starts in its emulator**, now in my wife's colours (29 Dec 2026). It asks for access once, reads the platforms file, and shows every game it finds A–Z, with a clean title, its platform and its image. A search box and a platform filter narrow the list. A first tap selects a game, a second one starts it. When something is missing (the access, the folder, the platforms file, the games, the emulator), it says what. With the phone sideways, as in a controller, the games get more room. Next: the controller (step 12). Plan and progress: [`docs/plan.md`](docs/plan.md).
+> 🚧 **In progress: three of four milestones are done: I find a game, tap it, and it starts in its emulator**, in my wife's colours, by touch or with a controller (29 Dec 2026). It asks for access once, reads the platforms file, and shows every game it finds A–Z, with a clean title, its platform and its image. A search box and a platform filter narrow the list. A first tap selects a game, a second one starts it. When something is missing (the access, the folder, the platforms file, the games, the emulator), it says what. With the phone sideways, as in a controller, the games get more room. Next: the release version (step 13). Plan and progress: [`docs/plan.md`](docs/plan.md).
 
 #### Brief overview:
 
@@ -35,6 +35,19 @@ To build and run it:
 7. In the app, tap **Allow access**: Android 10 shows a pop-up, Android 11 and newer opens a settings page with a switch. It's asked once.
 8. Install and set up the emulators ([which ones, and how](docs/emulators.md)). Then tap a game to select it, and tap it again to start it.
 
+**With a controller:**
+
+| Button | Does |
+| --- | --- |
+| D-pad, left stick | move; the navy game is the one you're on |
+| A | starts that game, presses a button, opens the keyboard in the search box |
+| B | back: closes the keyboard or the menu |
+| X | switches List / Grid |
+| Y | goes to the search box |
+| L2 / R2 | previous / next platform |
+
+The search box's ✕ only works by touch. The controls inside the games are set in each emulator.
+
 - **File names:** `Title (Region) [ID].ext`. Another name works too, and is shown whole.
 - **New games, new images or a changed `platforms.ini`:** the app looks when it starts, so close it completely and open it again.
 - **Runs on:** Android 10 (API 29) and newer.
@@ -44,19 +57,21 @@ To build and run it:
 
 ## Phone and controller
 
-I build and test on my old Huawei nova 5T. It plays the light consoles well, but not all my games. To play all of them later, this is the set I have in mind. **Nothing is bought.** Prices seen on 23 Dec 2026; they move a lot.
+I build and test on my old Huawei nova 5T. It plays the light consoles well, but not all my games. To play all of them later, this is the set I have in mind. **The controller is here (29 Dec 2026)** and works with the nova; the phone and the power bank aren't bought. Prices seen on 23 Dec 2026; they move a lot.
 
 | | Pick | Why | Price |
 | --- | --- | --- | --- |
 | Phone | [Xiaomi Poco F8 Pro, 512 GB](https://www.galaxus.ch/de/s1/product/xiaomi-poco-f8-pro-512-gb-black-659-dual-sim-5g-smartphone-65404280) | Snapdragon 8 Elite, 12 GB RAM; 512 GB because it has no microSD slot | ~CHF 510 (black) |
-| Controller | [GameSir X5s](https://www.galaxus.ch/en/s1/product/gamesir-x5s-wireless-controller-android-ios-pc-switch-switch-2-game-controllers-64848040) | the phone slides in the middle; analog triggers (GameCube needs them), sticks that don't drift, Bluetooth or USB-C cable | ~CHF 40 |
+| Controller | GameSir G8+ MFi ([FAQ](https://gamesir.com/pages/faq-questions-about-g8-mfi)) | the phone slides in the middle; wired through its built-in USB-C, so no Bluetooth and no battery of its own; the phone can charge while playing | **bought** |
 | Power bank | [Anker Zolo, 20,000 mAh](https://www.galaxus.ch/en/s1/product/anker-zolo-20000-mah-87-w-65-wh-powerbanks-47765579) | about two full charges of the phone, built-in USB-C cable | CHF 40–65 |
 
-**Battery (decided 23 Dec):** the X5s plus a power bank, so I don't depend on a wall plug. A reviewer measured 15–20 % per hour in heavy games, so roughly 5–6 hours per charge. The X5s can't charge the phone while playing, so the phone charges between sessions, out of the grip. The same power bank charges the controller.
+**Battery:** the phone charges **through the controller while I play** (tested on the nova 5T, 29 Dec). That needs USB Power Delivery 2.0 or newer on the phone and on the charger, and the controller takes 5 V / 3 A at most. The controller has no battery, so it runs on the phone's. A power bank with Power Delivery can then stay plugged in, away from a wall plug (not tried yet). Without charging, a reviewer measured 15–20 % per hour in heavy games on the Poco, so roughly 5–6 hours.
+
+**The controller takes the phone's only USB port,** so new versions of the app are installed [over Wi-Fi](docs/plan.md#adb-over-wi-fi).
 
 **If that phone is gone by then:** any phone with a Snapdragon 8 Gen 2 or newer flagship chip, and 256 GB or more (512 GB for all my games at once). Not MediaTek, Exynos or Google Tensor: emulators work best on Snapdragon graphics.
 
-More: [Poco F8 Pro review with emulators](https://gbatemp.net/review/poco-f8-pro.2672/), [Snapdragon 8 Elite emulation test](https://www.androidauthority.com/samsung-galaxy-s25-ultra-emulator-test-3537850/), [X5s manual](https://gamesir.com/support/manuals/gamesir-x5s-wireless-mobile-game-controller), [battery in a Poco F8 Pro review](https://www.gadgetmatch.com/poco-f8-pro-review-5g-specs-camera-performance/).
+More: [Poco F8 Pro review with emulators](https://gbatemp.net/review/poco-f8-pro.2672/), [Snapdragon 8 Elite emulation test](https://www.androidauthority.com/samsung-galaxy-s25-ultra-emulator-test-3537850/), [battery in a Poco F8 Pro review](https://www.gadgetmatch.com/poco-f8-pro-review-5g-specs-camera-performance/).
 
 ## Documentation
 

@@ -2,7 +2,7 @@
 
 An Android version of the hub for my emulation games only: the library and the launcher, in my wife's look, on a phone in a telescopic controller. Planned 19 Dec 2026 in the laptop hub's repo, moved here and completed on 23 Dec 2026. Back to the [README](../README.md).
 
-**Where I am:** milestone A done (26 Dec 2026): the app shows a scrolling A–Z list of made-up games on the nova 5T, with clean titles made by my own code, and a tap highlights a game. Step 4 done (27 Dec): an emulator chosen for every platform, each started from the laptop with `adb`, and decision 5 taken (real paths). Step 5 done (27 Dec): the app asks for access to the phone's files once and reads the Emulation folder, on Android 10 and on Android 11 and newer. Step 6 done (27 Dec), and milestone B with it: the app reads `platforms.ini` from the phone and lists the real games. Step 8 done (27 Dec): a list and a grid of the same games, each with its image, and a toggle between them. Step 9 done (28 Dec): a tap on the selected game starts it in its platform's emulator, and the app says what's wrong when it can't. Step 10 done (28 Dec), and milestone C with it: a search box and a platform filter above the games. Step 11 done (29 Dec): my wife's colours, a layout for the phone sideways, and the controller as the app icon. Next: step 12, the controller.
+**Where I am:** milestone A done (26 Dec 2026): the app shows a scrolling A–Z list of made-up games on the nova 5T, with clean titles made by my own code, and a tap highlights a game. Step 4 done (27 Dec): an emulator chosen for every platform, each started from the laptop with `adb`, and decision 5 taken (real paths). Step 5 done (27 Dec): the app asks for access to the phone's files once and reads the Emulation folder, on Android 10 and on Android 11 and newer. Step 6 done (27 Dec), and milestone B with it: the app reads `platforms.ini` from the phone and lists the real games. Step 8 done (27 Dec): a list and a grid of the same games, each with its image, and a toggle between them. Step 9 done (28 Dec): a tap on the selected game starts it in its platform's emulator, and the app says what's wrong when it can't. Step 10 done (28 Dec), and milestone C with it: a search box and a platform filter above the games. Step 11 done (29 Dec): my wife's colours, a layout for the phone sideways, and the controller as the app icon. Step 12 done (29 Dec): the whole app works with my GameSir G8+ MFi. Next: step 13, the wrap-up.
 
 ## What it is, and what it isn't
 
@@ -24,7 +24,7 @@ An Android version of the hub for my emulation games only: the library and the l
 ## Devices
 
 - **Now, for learning and testing: the Huawei nova 5T** (YAL-L21, Kirin 980, Android 10 = API 29). Good enough to build and test the app, and to play everything up to PSP; GameCube and Wii depend on the game. The one small PS2 game tried is playable with lighter graphics settings, and the graphics chip is the limit.
-- **Later: a Snapdragon phone** for PS2, GameCube and Wii (Poco F8 Pro 512 GB + GameSir X5s in mind, nothing bought: links in the [README](../README.md#phone-and-controller)). The aim is to switch phones without changing the code.
+- **Later: a Snapdragon phone** for PS2, GameCube and Wii (Poco F8 Pro 512 GB in mind, not bought: links in the [README](../README.md#phone-and-controller)). The aim is to switch phones without changing the code.
 - So the app targets **API 29 and newer** (`minSdk = 29`), to run on both. The two phones have different storage rules (decision 5), so steps 5 and 9 get checked again on the new one.
 
 ## Tools
@@ -100,7 +100,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 | # | Step | What I learn | Estimate | Actual |
 | --- | --- | --- | --- | --- |
 | [x] 11 | The look: my wife's five colours as the app's theme, the app icon | Material theme, resources, adaptive icons | 2–3 h | ~1.1 h |
-| [ ] 12 | Controller navigation: the whole app usable with a pad (D-pad moves, A opens, B goes back) | focus in Compose, key events | 2–3 h | |
+| [x] 12 | Controller navigation: the whole app usable with a pad (D-pad moves, A opens, B goes back) | focus in Compose, key events | 2–3 h | ~1.7 h |
 | [ ] 13 | Wrap-up: release version on the phone, check that nothing runs in the background while playing, README | build types, signing my own app | 1–2 h | |
 
 ### Milestone E: Steam games, after v1 (steps 14–16, about 2–4 h)
@@ -309,9 +309,49 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 - No new test: 22 in total.
 - **Watch out:** Android Studio's previews can show black text on white. The `Scaffold` that sets the background and the text colour is in `MainActivity`, so judge the colours in the app.
 
-**Step 12** (swapped with the look on 27 Dec, so the look can be done before I have the phone controller)
-- The selected game stands out with a navy background only (step 11). Navy on ink is a weak contrast (2.0), and with a pad that mark is the only way to know where you are: check it at arm's length, and add a green border if it isn't enough.
-- The GameSir X5s isn't bought. The plan is to test with my wired Night Blossom pad through a USB-C adapter; whether the nova 5T accepts it is checked first.
+**Step 12, done 29 Dec (~1.7 h for 2–3 h)**
+- **The controller: a GameSir G8+ MFi,** wired through its built-in USB-C. The nova 5T accepts it without any setting, and charges through it. Its triggers arrive as buttons (`ButtonL2`, `ButtonR2`); another pad may send them only as an axis, and L2 / R2 would then do nothing.
+- **What came for free:** Compose moves the focus with the D-pad, and A and B already count as "click" and "back". The code is only for what was missing.
+- **One mark:** a game that gets the focus is selected (`onFocus` in `GameRow`, `GameTile`, `GameList`, `GameGrid`; `selectGame` in `FoundScreen`). So one A starts it. By touch, nothing changed: the first tap selects, the second starts.
+- **Decided 29 Dec:**
+
+  | Question | Decision | The other ideas |
+  | --- | --- | --- |
+  | Focused and selected | the same game: one A starts it | two things: A selects, A again starts |
+  | How it looks | navy only, as with touch: enough on the nova in my hands | plus a green border while it has the focus |
+  | The keyboard | opens with A, not when the pad only passes over the search box | as soon as the box has the focus |
+  | Other buttons | X = List / Grid, Y = search box, L2 / R2 = previous / next platform | none, or the search only |
+  | The search box's ✕ | touch only: I wouldn't type with the pad | |
+
+- **Where the focus goes** (`FocusRequester`s in `FoundScreen`):
+
+  | When | The focus goes to |
+  | --- | --- |
+  | the first press on the pad, or the app opened with it | the first game shown (`gamesFocus`) |
+  | a finger touches the screen | the screen itself (`screenFocus`), without any mark, so the shortcuts still work |
+  | another platform | its first game: `key(selectedPlatform)` builds a new list, and `withFrameNanos` waits until it's drawn |
+  | Y | the search box (`searchFocus`) |
+
+- **The shortcuts** are in `onButton`, on the outer `Column`: a press goes to the focused element first, then up to its parents. `repeatCount == 0` ignores a held button. `nextPlatform` in `Library.kt` goes round in a circle, "All platforms" included.
+- **`SearchBox.kt`:** with `showKeyboardOnFocus = false`, Compose opens the keyboard for a tap only, not for A. So `wantsKeyboard` turns the option on when A is pressed, and off again when the focus leaves.
+- Tests: one new in `LibraryTest.kt`, 23 in total.
+- Checked on the nova 5T with the pad and by touch: both views, a game started and quit, both ways of opening the app, the search box, the platform menu, every shortcut.
+- **Left for the emulators:** PS2 and PSP games take the pad as it is; GameCube, Wii and N64 need it mapped in Dolphin and RetroArch ([`emulators.md`](emulators.md#the-controller)).
+- **Watch out:** the order in a `Modifier` chain counts. `onFocusChanged`, `focusRequester` and `onKeyEvent` work for what comes after them, so they go before `clickable` or `focusable`.
+
+### `adb` over Wi-Fi
+
+The controller takes the phone's only USB port. On Android 10, with the laptop and the phone on the same Wi-Fi, and `adb` in `~/Android/Sdk/platform-tools`:
+
+```sh
+adb -d tcpip 5555                      # once, on the cable
+adb -d shell ip -4 addr show wlan0     # the phone's address, after "inet"
+adb connect 192.168.1.20:5555          # cable out, with the phone's own address
+```
+
+- **"No route to host":** the phone's Wi-Fi is asleep. Wake the phone and connect again.
+- **To turn it off:** restart the phone. Until then the port is open to the whole Wi-Fi, so only at home. After a restart, begin again with the cable.
+- Android 11 and newer have their own [wireless debugging](https://developer.android.com/tools/adb#wireless), without a cable.
 
 **Step 13**
 - **The signing key** is made once and never goes in git (`.gitignore` covers it). Lost key = the app can't be updated, only removed and installed again. It goes in the backup.
