@@ -46,14 +46,16 @@ fun SearchBox(state: TextFieldState, modifier: Modifier = Modifier) {
                 if (isFocused && !wantsKeyboard && it.type == KeyEventType.KeyDown && it.key == Key.ButtonA) {
                     wantsKeyboard = true
                     true
-                } else { false }
+                } else {
+                    false
+                }
             },
         placeholder = { Text(text = "Search") },
         lineLimits = TextFieldLineLimits.SingleLine,
         keyboardOptions = KeyboardOptions(
             imeAction = ImeAction.Search,
             showKeyboardOnFocus = wantsKeyboard,
-            ),
+        ),
         onKeyboardAction = { focusManager.clearFocus() },
         trailingIcon = {
             if (state.text.isNotEmpty()) {

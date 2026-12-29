@@ -1,13 +1,11 @@
 package ch.bitminded.gaminghub.mobile
 
 import androidx.compose.foundation.focusable
-import androidx.compose.foundation.interaction.FocusInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -24,7 +22,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
@@ -58,9 +55,7 @@ fun ScanScreen(result: ScanResult?, onRetry: () -> Unit, modifier: Modifier = Mo
         )
 
         is ScanResult.Found -> FoundScreen(
-            found = result,
-            onRetry = onRetry,
-            modifier = modifier
+            found = result, onRetry = onRetry, modifier = modifier
         )
     }
 }
@@ -111,31 +106,42 @@ fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier
             when (event.key) {
                 Key.ButtonX -> {
                     changeView(
-                        if (view == LibraryView.LIST) LibraryView.GRID else LibraryView.LIST)
+                        if (view == LibraryView.LIST) LibraryView.GRID else LibraryView.LIST
+                    )
                     true
-                } Key.ButtonY -> {
+                }
+
+                Key.ButtonY -> {
                     searchFocus.requestFocus()
                     true
-                } Key.ButtonL2 -> {
+                }
+
+                Key.ButtonL2 -> {
                     changePlatform(-1)
                     true
-                } Key.ButtonR2 -> {
+                }
+
+                Key.ButtonR2 -> {
                     changePlatform(1)
                     true
-                } else -> false
+                }
+
+                else -> false
             }
-        } else { false }
+        } else {
+            false
+        }
     }
 
-    val shownGames = found.games
-        .filterPlatform(selectedPlatform)
-        .searchTitle(searchState.text.toString())
+    val shownGames =
+        found.games.filterPlatform(selectedPlatform).searchTitle(searchState.text.toString())
 
     Column(
-        modifier = modifier.onKeyEvent(onButton)
+        modifier = modifier
+            .onKeyEvent(onButton)
             .focusRequester(screenFocus)
             .focusable()
-        ) {
+    ) {
         for (error in found.errors) {
             ErrorLine("platforms.ini: $error")
         }
@@ -180,8 +186,7 @@ fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier
                 PlatformFilter(
                     platforms = platforms,
                     selected = selectedPlatform,
-                    onChange = { selectedPlatform = it }
-                )
+                    onChange = { selectedPlatform = it })
             }
             if (shownGames.isEmpty() && selectedPlatform != null) {
                 Text(
@@ -204,26 +209,23 @@ fun FoundScreen(found: ScanResult.Found, onRetry: () -> Unit, modifier: Modifier
             }
             key(selectedPlatform) {
                 when (view) {
-                    LibraryView.LIST ->
-                        GameList(
-                            games = shownGames,
-                            selectedGame = selectedGame,
-                            onFocus = selectGame,
-                            onSelect = onTap,
-                            modifier = Modifier.focusRequester(gamesFocus),
-                        )
+                    LibraryView.LIST -> GameList(
+                        games = shownGames,
+                        selectedGame = selectedGame,
+                        onFocus = selectGame,
+                        onSelect = onTap,
+                        modifier = Modifier.focusRequester(gamesFocus),
+                    )
 
-                    LibraryView.GRID ->
-                        GameGrid(
-                            games = shownGames,
-                            selectedGame = selectedGame,
-                            onFocus = selectGame,
-                            onSelect = onTap,
-                            modifier = Modifier.focusRequester(gamesFocus),
-                        )
+                    LibraryView.GRID -> GameGrid(
+                        games = shownGames,
+                        selectedGame = selectedGame,
+                        onFocus = selectGame,
+                        onSelect = onTap,
+                        modifier = Modifier.focusRequester(gamesFocus),
+                    )
                 }
             }
-
         }
     }
 }
@@ -241,8 +243,7 @@ private fun ErrorLine(text: String) {
 @Composable
 private fun FoundScreenPreview() {
     val found = ScanResult.Found(
-        games = sampleGames(),
-        errors = listOf("[GBA] skipped: folder or extensions missing.")
+        games = sampleGames(), errors = listOf("[GBA] skipped: folder or extensions missing.")
     )
     GamingHubMobileTheme { FoundScreen(found = found, onRetry = {}) }
 }
