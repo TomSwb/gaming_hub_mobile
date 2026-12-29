@@ -79,7 +79,7 @@ Settings → **GameCube Input** → **GameCube Controller 1** = **Standard Contr
 
 Settings → **Wii Input** → **Wii Remote 1** = **Emulated Wii Remote**, then its own settings page, with the GameSir as **Device**. Two profiles, each saved with **Profiles** → **(New Profile)** → **Save**:
 
-| | `Sideways` | `Nunchuk` |
+| | `Sideways` | `Nunchuck` |
 | --- | --- | --- |
 | Sideways Wii Remote (under Options) | on | off |
 | Extension | None | Nunchuk |
@@ -91,9 +91,10 @@ Settings → **Wii Input** → **Wii Remote 1** = **Emulated Wii Remote**, then 
 | Shake X, Y and Z | R1 | R1 |
 | Nunchuk stick, C, Z | | left stick, L1, L2 |
 
-- **`Nunchuk` is the active mapping,** so every game uses it unless told otherwise.
+- **`Nunchuck` is the active mapping,** so every game uses it unless told otherwise.
 - **For a game held sideways:** long press on it in Dolphin's list → **Edit Game Settings** → **Wii Input** → **Wii Remote 1** → **Profile** = `Sideways`.
 - **Not mapped:** HOME, and pointing at the screen.
+- **`Nunchuck`, with a c,** is how the profile is spelled. A game finds it by its exact name.
 
 ### RetroArch
 
@@ -112,11 +113,26 @@ The RetroPad has the letters of a Super Nintendo pad, so go by position:
 - **N64:** A = A, B = X, Z = L2, R = R1, C buttons = right stick, Start = Menu.
 - **NES:** A = B, Start = Menu. Y also acts as A.
 - **NES, the left stick as a D-pad:** in a game, RetroArch's menu → Controls → Port 1 Controls → **Analog to Digital Type** = **Left Analog**, then Controls → Manage Remap Files → **Save Core Remap File**. It counts for every NES game, not for the N64.
-- **On the next phone:** the saved profile is a small file. [RetroArch's docs](https://docs.libretro.com/guides/controller-autoconfiguration) place it in the phone's `RetroArch/autoconfig/android` folder (not checked on the nova yet), so it could be copied instead of mapping again.
+- **Where the mapping is kept:** in `retroarch.cfg`, so copying that file is enough. The saved controller profile goes into RetroArch's private folder (`/data/user/0/com.retroarch.aarch64/autoconfig`), which `adb` can't open, not into the shared folder that [its docs](https://docs.libretro.com/guides/controller-autoconfiguration) name.
 
 ### The touch buttons in Dolphin
 
 Drawn over the game until they're turned off: in a game, Back → **Overlay Controls** → **Toggle Controls** → **Toggle All**. The same path brings them back, to play without the pad.
+
+### Taking the settings to another phone
+
+The settings are ordinary files, copied to the laptop with `adb pull` on 29 Dec 2026 (never put back yet, so the way back is still to test):
+
+| Emulator | Files on the phone |
+| --- | --- |
+| Dolphin | `Config` (`GCPadNew.ini`, `WiimoteNew.ini`, `Profiles/Wiimote/`) and `GameSettings`, in `/sdcard/Android/data/org.dolphinemu.dolphinemu/files/` |
+| RetroArch | `/sdcard/Android/data/com.retroarch.aarch64/files/retroarch.cfg`, and `/sdcard/RetroArch/config/` for the NES stick |
+| PPSSPP | `/sdcard/PSP/SYSTEM/` |
+| ARMSX2 | `PCSX2-Android.ini`, `armsx2-settings.json`, `gamesettings/` and `inputprofiles/`, in `/sdcard/Android/data/com.armsx2/files/` |
+
+- **Still by hand on the new phone:** installing the emulators and RetroArch's cores, allowing each one its folder, and the graphics settings, which should be higher there anyway.
+- **Dolphin's `Device` line** has a number (`Android/1/GameSir…`) that the phone gives out. If the pad does nothing, choose the GameSir again under Device; the buttons stay mapped.
+- **Newer Android versions** protect `Android/data` more, so putting files back there may need another way.
 
 ## Testing a line by hand
 

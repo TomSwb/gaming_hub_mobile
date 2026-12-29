@@ -8,7 +8,7 @@ The Android version of my [Gaming Hub](https://github.com/TomSwb/gaming_hub), fo
 
 It is also a learning project: Kotlin, Jetpack Compose and Android, all new to me.
 
-> 🚧 **In progress: three of four milestones are done: I find a game, tap it, and it starts in its emulator**, in my wife's colours, by touch or with a controller (29 Dec 2026). It asks for access once, reads the platforms file, and shows every game it finds A–Z, with a clean title, its platform and its image. A search box and a platform filter narrow the list. A first tap selects a game, a second one starts it. When something is missing (the access, the folder, the platforms file, the games, the emulator), it says what. With the phone sideways, as in a controller, the games get more room. Next: the release version (step 13). Plan and progress: [`docs/plan.md`](docs/plan.md).
+> ✅ **v1 is finished: version 1.0.1** (29 Dec 2026). I find a game in a list or a grid, by its cover, its platform or a search, press one button, and it starts in its emulator. By touch or with a controller only, in my wife's colours. When something is missing (the access, the folder, the platforms file, the games, the emulator), it says what. Next: Steam games. Plan and progress: [`docs/plan.md`](docs/plan.md).
 
 #### Brief overview:
 
@@ -28,7 +28,7 @@ To build and run it:
 
 1. Install [Android Studio](https://developer.android.com/studio), open this folder in it, and wait for the Gradle sync.
 2. On the phone, turn on [USB debugging](https://developer.android.com/studio/debug/dev-options), plug it in and approve the computer.
-3. Pick the phone in the top bar and click **Run**.
+3. Pick the phone in the top bar and click **Run**. This installs **Hub debug**, the version for trying things out. The real one is [below](#the-release-version).
 4. On the phone, make a folder called `Emulation` in the internal storage, with the games inside: `roms/nes`, `roms/ps2`, and so on.
 5. Copy [`platforms.example.ini`](platforms.example.ini) into it under the name `platforms.ini`. It says which folder, which file types and which emulator belong to each platform. From the root of this repo: `adb push platforms.example.ini /sdcard/Emulation/platforms.ini`
 6. Images, if you have some: covers in `Emulation/covers/<platform>/`, wide images in `Emulation/covers/wide/`, each named after its game's ID ([details](docs/from-the-laptop-hub.md#covers-step-8)). A game without one shows a controller instead.
@@ -48,12 +48,43 @@ To build and run it:
 
 The search box's ✕ only works by touch. The controls inside the games are set in each emulator ([my settings](docs/emulators.md#the-controller)).
 
+### The release version
+
+Smaller, faster and signed with my own key. It sits next to Hub debug on the phone, and an update keeps the app's settings.
+
+1. **Once: a key.** Without it, only the debug version builds. `keytool` comes with Android Studio, in `jbr/bin`:
+
+```sh
+keytool -genkeypair -keystore ~/Keys/gaming_hub_mobile.jks -alias gaming_hub_mobile -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=yourname"
+```
+
+2. **Once: `~/Keys/gaming_hub_mobile.properties`**, readable by you only (`chmod 600`). It holds the password, so it never goes in git:
+
+```properties
+storeFile=/home/yourname/Keys/gaming_hub_mobile.jks
+storePassword=…
+keyAlias=gaming_hub_mobile
+keyPassword=…
+```
+
+3. **For each update:** in `app/build.gradle.kts`, add 1 to `versionCode` and change `versionName`. Then connect the phone, by cable or [over Wi-Fi](docs/plan.md#adb-over-wi-fi), close the phone emulator, and run:
+
+```sh
+JAVA_HOME="$HOME/Applications/android-studio/jbr" ./gradlew installRelease
+```
+
+It installs on **every** connected device. `JAVA_HOME` is where Android Studio's own Java is.
+
+**Back up the key and its password.** Without them, the app can't be updated anymore, only uninstalled and installed again.
+
+### Good to know
+
 - **File names:** `Title (Region) [ID].ext`. Another name works too, and is shown whole.
 - **New games, new images or a changed `platforms.ini`:** the app looks when it starts, so close it completely and open it again.
 - **Runs on:** Android 10 (API 29) and newer.
 - **Access:** the app needs to read the phone's shared files to find the games. It only reads, and never writes there.
 - **Written in:** Kotlin and Jetpack Compose.
-- **Installed:** from my laptop over USB (`adb`). No Play Store.
+- **Installed:** from my laptop with `adb`, over USB or Wi-Fi. No Play Store.
 
 ## Phone and controller
 

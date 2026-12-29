@@ -2,7 +2,7 @@
 
 An Android version of the hub for my emulation games only: the library and the launcher, in my wife's look, on a phone in a telescopic controller. Planned 19 Dec 2026 in the laptop hub's repo, moved here and completed on 23 Dec 2026. Back to the [README](../README.md).
 
-**Where I am:** milestone A done (26 Dec 2026): the app shows a scrolling A–Z list of made-up games on the nova 5T, with clean titles made by my own code, and a tap highlights a game. Step 4 done (27 Dec): an emulator chosen for every platform, each started from the laptop with `adb`, and decision 5 taken (real paths). Step 5 done (27 Dec): the app asks for access to the phone's files once and reads the Emulation folder, on Android 10 and on Android 11 and newer. Step 6 done (27 Dec), and milestone B with it: the app reads `platforms.ini` from the phone and lists the real games. Step 8 done (27 Dec): a list and a grid of the same games, each with its image, and a toggle between them. Step 9 done (28 Dec): a tap on the selected game starts it in its platform's emulator, and the app says what's wrong when it can't. Step 10 done (28 Dec), and milestone C with it: a search box and a platform filter above the games. Step 11 done (29 Dec): my wife's colours, a layout for the phone sideways, and the controller as the app icon. Step 12 done (29 Dec): the whole app works with my GameSir G8+ MFi. Next: step 13, the wrap-up.
+**Where I am:** milestone A done (26 Dec 2026): the app shows a scrolling A–Z list of made-up games on the nova 5T, with clean titles made by my own code, and a tap highlights a game. Step 4 done (27 Dec): an emulator chosen for every platform, each started from the laptop with `adb`, and decision 5 taken (real paths). Step 5 done (27 Dec): the app asks for access to the phone's files once and reads the Emulation folder, on Android 10 and on Android 11 and newer. Step 6 done (27 Dec), and milestone B with it: the app reads `platforms.ini` from the phone and lists the real games. Step 8 done (27 Dec): a list and a grid of the same games, each with its image, and a toggle between them. Step 9 done (28 Dec): a tap on the selected game starts it in its platform's emulator, and the app says what's wrong when it can't. Step 10 done (28 Dec), and milestone C with it: a search box and a platform filter above the games. Step 11 done (29 Dec): my wife's colours, a layout for the phone sideways, and the controller as the app icon. Step 12 done (29 Dec): the whole app works with my GameSir G8+ MFi. **Step 13 done (29 Dec), and with it milestone D and v1:** version 1.0.1, signed with my own key, is on the nova. Next: milestone E, Steam (step 14).
 
 ## What it is, and what it isn't
 
@@ -101,7 +101,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 | --- | --- | --- | --- | --- |
 | [x] 11 | The look: my wife's five colours as the app's theme, the app icon | Material theme, resources, adaptive icons | 2–3 h | ~1.1 h |
 | [x] 12 | Controller navigation: the whole app usable with a pad (D-pad moves, A opens, B goes back) | focus in Compose, key events | 2–3 h | ~1.7 h |
-| [ ] 13 | Wrap-up: release version on the phone, check that nothing runs in the background while playing, README | build types, signing my own app | 1–2 h | |
+| [x] 13 | Wrap-up: release version on the phone, check that nothing runs in the background while playing, README | build types, signing my own app | 1–2 h | ~1.1 h |
 
 ### Milestone E: Steam games, after v1 (steps 14–16, about 2–4 h)
 
@@ -113,7 +113,7 @@ Four milestones for v1, then Steam. Each ends with something I can see working.
 | [ ] 15 | A `[Steam]` section in `platforms.ini`, and a launch line that uses the ID written **inside** the file instead of the file itself | reading a small file at launch, a number as an intent extra | 1–2 h | |
 | [ ] 16 | Covers and names: `.steam` files are named after the game only, without region or ID | a second way to find a cover | 0.5–1 h | |
 
-**Total for v1: about 25–39 h** (milestone E: 2–4 h more). Actual hours are written down after each step, as with the laptop hub.
+**Total for v1: ~18.5 h, for an estimate of 25–39 h** (milestone A ~4.2 h, B ~4.5 h, C ~5.9 h, D ~3.9 h). Milestone E: 2–4 h more. Actual hours are written down after each step, as with the laptop hub.
 
 ## Notes for the steps
 
@@ -353,9 +353,37 @@ adb connect 192.168.1.20:5555          # cable out, with the phone's own address
 - **To turn it off:** restart the phone. Until then the port is open to the whole Wi-Fi, so only at home. After a restart, begin again with the cable.
 - Android 11 and newer have their own [wireless debugging](https://developer.android.com/tools/adb#wireless), without a cable.
 
-**Step 13**
-- **The signing key** is made once and never goes in git (`.gitignore` covers it). Lost key = the app can't be updated, only removed and installed again. It goes in the backup.
-- **Google's developer verification:** from 2027 it reaches more countries, and apps from unregistered developers get harder to install on Android phones. [Installing over `adb` stays the same](https://developer.android.com/developer-verification/guides), so my way of installing isn't affected. Check the rules again at this step.
+**Step 13, done 29 Dec (~1.1 h for 1–2 h), and milestone D with it (~3.9 h for 5–8 h): v1 is finished**
+- **Before it, not counted (~0.7 h):** the controller mapped in Dolphin and RetroArch ([`emulators.md`](emulators.md#the-controller)).
+- **Two versions from the same code**, side by side on the phone:
+
+  | | Release | Debug |
+  | --- | --- | --- |
+  | Name | Gaming Hub Mobile | Hub debug (`app/src/debug/res/values/strings.xml`) |
+  | Id | `ch.bitminded.gaminghub.mobile` | the same + `.debug` |
+  | Signed with | my own key | Android Studio's debug key |
+  | Optimized (R8) | yes | no |
+  | For | playing | trying new code |
+
+- **Decided 29 Dec:**
+
+  | Question | Decision | The other ideas |
+  | --- | --- | --- |
+  | Release and debug | side by side | the release replaces the debug version: an uninstall at each change |
+  | Version number | two numbers, `1.0`; a third one only for a quick fix, `1.0.1` | always three |
+  | The key | outside the repo, in `~/Keys`, with a copy in the repo folder that git ignores | |
+  | Its password | in a password manager, and in `~/Keys/gaming_hub_mobile.properties`, which Gradle reads | typed at each build |
+  | Optimization | the whole app | only `androidx` and Kotlin (the template), or none |
+  | Installing an update | `./gradlew installRelease` in a terminal; Android Studio's Run button is only for Hub debug | the release variant in Android Studio |
+
+- **Signing:** `app/build.gradle.kts` reads the `.properties` file into the `release` signing config. Without that file, the debug version still builds. The key and its password are backed up, on encrypted drives. **Lost key or password** = no more updates: uninstall, then install with a new key.
+- **One key per app, checked by Android:** the release didn't install over the old debug version (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`) until that one was uninstalled. It cost the List / Grid choice and the file access, nothing else.
+- **The optimization breaks nothing and needs no keep rule:** 3.4 → 2.3 MB by including my code and Coil. Tested on the laptop's phone emulator: the list, the covers, the phone turned, and the app killed in the background (`adb shell am kill`) then opened again with the same game selected. On the nova: the library with the pad only, and games started from it. That last one is the real test for the `Serializable` `Game`.
+- **Nothing runs while I play:** the hub's processor time (`/proc/<pid>/stat`) was the same before and after a minute in a game, 1.0 s in total since its start.
+- **Bug found with the pad, fixed in 1.0.1:** after X (List / Grid) the focus was gone, because the focused game disappeared with the old view. Now the selected game has its own `FocusRequester` (`selectedFocus`), and a `LaunchedEffect(view)` gives it the focus back. 1.0.1 was also the first update: installed over 1.0, view and access kept.
+- No new test: 23 in total.
+- **Watch out:** `adb -e` means "the device on the network", so a phone over Wi-Fi counts too. With more than one, use `-s` and the name from `adb devices`.
+- **Google's developer verification** (checked again 29 Dec): required since 30 Sept 2026 in Brazil, Indonesia, Singapore and Thailand, everywhere else in 2027. [Installing over `adb` stays the same](https://developer.android.com/developer-verification/guides), so my way isn't affected. If I ever share the app: there's a kind of registration without an identity check, for up to 50 devices.
 
 **Milestone E (Steam)**
 - GameNative runs my own Steam games on the phone. On 23 Dec 2026 it could save a `.steam` file per installed game (holding the Steam ID) and be started from another app with that ID. It changes fast: check again at step 14.
